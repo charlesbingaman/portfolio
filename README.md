@@ -31,11 +31,13 @@ of learning unlocks 14 shifts at 6 charities, booking is one tap, and every shif
 on every table and AI with a hard daily budget. **Built in two days, 208 tests.**
 [Case study](case-studies/kindred.md) · [Live demo](https://kindred-seven-gold.vercel.app)
 
-## [charlesbingaman.com](case-studies/photo-site.md): portfolio, client platform and photo map in one
-[![Photo site](case-studies/img/photo-site/hero-mt-washington-framed.jpg)](case-studies/photo-site.md)
-Replaces two paid photography products on near-free infrastructure, with free subject-aware cropping (69% vs 18% for
-centre-cropping) and location privacy by design.
-[Case study](case-studies/photo-site.md) · [Live](https://www.charlesbingaman.com)
+## [charlesbingaman.com](case-studies/photo-site.md): a personal site, photo portfolio and client platform on one admin
+[![charlesbingaman.com](case-studies/img/photo-site/personal-hero.jpg)](case-studies/photo-site.md)
+A static, motion-rich personal site (journeys, places lived, a photo atlas) fed by the same admin that runs my
+photography portfolio and client delivery. Publishing is one versioned, restorable action; protected photos never leave
+the photo site, and map locations are rounded on the server. The personal site went live in five active days, built by a
+lead agent managing worker and reviewer agents, with 96 checks gating every merge.
+[Case study](case-studies/photo-site.md) · [Personal site](https://charlesbingaman.com) · [Photography](https://www.charlesbingaman.com)
 
 ## [Hackathon template](case-studies/hackathon-template.md): from two questions to a live, secure app a whole team can build on
 [![Hackathon template](case-studies/img/hackathon-template/hero.jpg)](case-studies/hackathon-template.md)
