@@ -1,6 +1,6 @@
 # Detent: a tethered camera app for the Mac that feels like a lens ring
 
-**Code:** [charlesbingaman/open-tether](https://github.com/charlesbingaman/open-tether) (public, MIT license) · Role: product, design and build (solo, AI-assisted) · First version built overnight, December 24, 2026 · Swift, SwiftUI, ImageCaptureCore, VideoToolbox
+**Code:** [charlesbingaman/open-tether](https://github.com/charlesbingaman/open-tether) (public to read) · Role: product, design and build (solo, AI-assisted) · First version built overnight, December 24, 2026 · Swift, SwiftUI, ImageCaptureCore, VideoToolbox
 
 ![Detent's shooting screen above a machined aluminum lens ring](img/detent/hero.jpg)
 *The shooting screen over the object it is drawn from. The ring is a 3D render; the app is a real screenshot with a simulated camera and my own photos.*
@@ -25,7 +25,7 @@ one click at a time.
 In a studio the camera is wired to a computer so everyone can see each photo large, seconds after it is taken. That cable
 has three jobs behind it: control the camera, choose the photos, and file them. I wanted one app that does all three, that
 is as quick from the keyboard as it is by touch, and that hands the result to Lightroom without an export step. I also wanted it to be
-free, open, and good to look at, because it stays on screen all day.
+good to look at, because it stays on screen all day.
 
 ## Approach and key decisions
 - **One control, borrowed from the lens.** Shutter, aperture, ISO, compensation and color temperature are rings with engraved
@@ -146,4 +146,4 @@ The hints for closed eyes and missed focus are words next to a photo. They never
 
 ---
 Screenshots show the real app with a simulated camera and my own published photos. Their dates, lenses and exposure values are samples, and the bursts are copies of single photos. Detent is an independent app, not affiliated with
-Canon or Adobe.
+Canon or Adobe. © 2026 Charles Bingaman. All rights reserved.

@@ -3,7 +3,7 @@
 I build AI agents that run real workflows, and the evals and guardrails that make them safe to rely on. I build with
 Claude Code and have several shipped products, mostly solo; the two hackathon projects were team efforts and say so.
 The agent case studies below follow one chain: the customer problem, the workflow, the agent at the center, why it has to
-be strong, how I made it reliable, and the outcome. Code is mostly private and available on request; Detent is open source.
+be strong, how I made it reliable, and the outcome. Code is mostly private and available on request; Detent's is public to read.
 
 ## [FirstCall](case-studies/firstcall.md): why calls get transferred, what fixing it is worth, and the AI that fixes it
 [![FirstCall](case-studies/img/firstcall/landing.png)](case-studies/firstcall.md)
