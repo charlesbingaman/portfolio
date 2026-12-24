@@ -46,9 +46,6 @@ the arrow keys, or type. This page is one too. Each heading below turns it by a 
 
 ## Cable: speaking the camera's own language
 
-![Turning the shutter speed ring, with the live view following](img/clickstop/dial.webp)
-*Scrolling over the shutter speed. The picture follows each stop.*
-
 Canon hands out its developer kit on application. Clickstop doesn't wait for it. It sends the camera's own commands through Apple's ImageCaptureCore, and learns from the camera which values it
 accepts right now, so a dial can never offer an aperture that the lens doesn't have.
 
