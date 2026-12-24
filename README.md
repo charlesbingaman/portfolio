@@ -5,6 +5,19 @@ Claude Code and have several shipped products, mostly solo; the two hackathon pr
 The agent case studies below follow one chain: the customer problem, the workflow, the agent at the center, why it has to
 be strong, how I made it reliable, and the outcome. Code is mostly private and available on request; Clickstop's is public to read.
 
+## [Clickstop](case-studies/clickstop.md): a tethered camera app for the Mac that feels like a lens ring
+[![Clickstop](case-studies/img/clickstop/hero.jpg)](case-studies/clickstop.md)
+A native Mac app that runs a Canon camera over USB, files every photo as it lands and makes choosing them fast: the next
+45 megapixel photo is on screen in 5 ms. It speaks Canon's protocol without Canon's developer kit, and it is built so that a loose
+cable can't cost a photo. First version built overnight by five parallel agent threads: 23 merged pull requests, 179 tests. The code is public.
+[Case study](case-studies/clickstop.md) · [Code](https://github.com/charlesbingaman/clickstop)
+
+## [PayUp](case-studies/payup.md): shared expenses that get split right, in any currency
+[![PayUp](case-studies/img/payup/app-hero-framed.jpg)](case-studies/payup.md)
+One typed sentence or a receipt photo becomes a correctly split expense across 162 currencies, and an AI assistant can
+run the household's admin through 17 MCP tools. It can read and file, but no tool settles anything, and a test asserts that. 377 commits in 25 active days.
+[Case study](case-studies/payup.md) · [Live](https://yopayup.com)
+
 ## [FirstCall](case-studies/firstcall.md): why calls get transferred, what fixing it is worth, and the AI that fixes it
 [![FirstCall](case-studies/img/firstcall/landing.png)](case-studies/firstcall.md)
 A (fictional) operator transfers 24% of its calls. I diagnosed why (training fixes only 43% of avoidable transfers), sized
@@ -13,23 +26,10 @@ voice calls with an AI customer, a copilot and debriefs, with PII redaction, sch
 a blind coach-vs-AI scoring design. One-click demo, built in one day. The pilot readout is simulated.
 [Case study](case-studies/firstcall.md) · [Live demo](https://firstcall-psi.vercel.app)
 
-## [PayUp](case-studies/payup.md): shared expenses that get split right, in any currency
-[![PayUp](case-studies/img/payup/app-hero-framed.jpg)](case-studies/payup.md)
-One typed sentence or a receipt photo becomes a correctly split expense across 162 currencies, and an AI assistant can
-run the household's admin through 17 MCP tools. It can read and file, but no tool settles anything, and a test asserts that. 377 commits in 25 active days.
-[Case study](case-studies/payup.md) · [Live](https://yopayup.com)
-
 ## [Vero](case-studies/vero.md): an operating system for your life's information
 [![Vero](case-studies/img/vero/hero-framed.jpg)](case-studies/vero.md)
 It files itself, builds your timeline, claims and connections with evidence, briefs you daily, and gives AI agents safe access. Agents work from it over seven read-only MCP tools, and vaulted documents are never embedded or returned to them. A 30-query retrieval eval gates search quality. 1,398 commits in 28 active days.
 [Case study](case-studies/vero.md) · [Live](https://myown.life) (private)
-
-## [Clickstop](case-studies/clickstop.md): a tethered camera app for the Mac that feels like a lens ring
-[![Clickstop](case-studies/img/clickstop/hero.jpg)](case-studies/clickstop.md)
-A native Mac app that runs a Canon camera over USB, files every photo as it lands and makes choosing them fast: the next
-45 megapixel photo is on screen in 5 ms. It speaks Canon's protocol without Canon's developer kit, and it is built so that a loose
-cable can't cost a photo. First version built overnight by five parallel agent threads: 23 merged pull requests, 179 tests. The code is public.
-[Case study](case-studies/clickstop.md) · [Code](https://github.com/charlesbingaman/open-tether)
 
 ## [Kindred](case-studies/kindred.md): volunteer once, qualify everywhere
 [![Kindred](case-studies/img/kindred/hero.jpg)](case-studies/kindred.md)
