@@ -6,13 +6,14 @@ Swift · SwiftUI · USB and Wi-Fi camera protocols · Vision and Apple's on-devi
 ![Clickstop's shooting screen above a machined aluminum lens ring](img/clickstop/hero.jpg)
 *The shooting screen over the object it is drawn from. The ring is a 3D render; the app is a real screenshot with a simulated camera and my own photos.*
 
-Clickstop runs a Canon camera from the Mac, by cable or over Wi-Fi. It shows the shoot to everyone in the room, watches the set for mistakes, and
+Clickstop runs the camera from the Mac, by cable or over Wi-Fi. It shows the shoot to everyone in the room, watches the set for mistakes, and
 files and sorts every photo before the lights are off. All of it happens in the studio: no account, no server, no upload.
 
 ## TL;DR
 - **What it is:** a native Mac app for shooting with the camera connected: live view and full exposure control, a remote for any phone or tablet, a page for the client,
   voice commands, assistants that check each photo, culling, import and a photo library, with a direct line into Lightroom Classic.
-- **What is under it:** Canon's camera protocol spoken directly over USB and over Wi-Fi, without Canon's developer kit. A 45 megapixel photo on screen 5 ms after
+- **Cameras:** Canon EOS R5, R5 C and 5DS R are currently supported. More models and more brands are coming soon.
+- **What is under it:** the camera's own protocol spoken directly over USB and over Wi-Fi, without the maker's developer kit. A 45 megapixel photo on screen 5 ms after
   the key. End-to-end encryption that works in a browser without a certificate. 50,000 lines of Swift in 15 modules, 587 tests, no package dependencies.
 - **Why it runs on the device:** a client's unreleased product or a portrait session has no business on somebody else's computer. Speech, picture analysis, captions and
   search all run on the Mac. The app has no code that calls a web server.
@@ -195,7 +196,7 @@ end tell
 | **On my phone** | The remote control. Its encryption came afterwards and has run in Chromium, Firefox and WebKit, not yet on a phone |
 | **Simulated camera only** | Wi-Fi, series, focus stacks, Bulb, movies, several cameras, reconnecting, battery and drive warnings |
 | **Sample photos or recordings only** | Import, culling, library, all assistants, voice commands |
-| **Not yet** | EOS R5 C and 5DS R, photos arriving in a working Lightroom catalog, a paid shoot |
+| **Not yet** | The R5 C and 5DS R with a camera in hand, photos arriving in a working Lightroom catalog, a paid shoot |
 
 ### Architecture
 ```mermaid
@@ -214,7 +215,7 @@ flowchart LR
   APP --> PAGE[ClientPage: encrypted remote and client pages]
   APP --> AUTO[Automation: Shortcuts and AppleScript]
 ```
-- **Canon lives in one module.** The screens only know "a camera", so a second brand is a second module and not a second app.
+- **Canon lives in one module.** The screens only know "a camera", so the next brand is one more module and not another app.
 - **The camera is replaceable.** The simulator answers at the lowest level, as a cable or a network would, so the whole app runs on it unchanged. Tests can fail any command, slow the link or pull it out.
 - **The logic needs no Mac.** 13 of the 15 modules don't depend on the app's screens, so most checks take seconds, and also run on Linux.
 
