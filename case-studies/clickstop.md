@@ -14,7 +14,7 @@ files and sorts every photo before the lights are off. All of it happens in the 
   voice commands, assistants that check each photo, culling, import and a photo library, with a direct line into Lightroom Classic.
 - **Cameras:** Canon EOS R5, R5 C and 5DS R are currently supported. More models and more brands are coming soon.
 - **What is under it:** the camera's own protocol spoken directly over USB and over Wi-Fi, without the maker's developer kit. A 45 megapixel photo on screen 5 ms after
-  the key. End-to-end encryption that works in a browser without a certificate. 50,000 lines of Swift in 15 modules, 587 tests, no package dependencies.
+  the key. End-to-end encryption that works in a browser without a certificate. 50,000 lines of Swift in 15 modules, more than 580 tests, no package dependencies.
 - **Why it runs on the device:** a client's unreleased product or a portrait session has no business on somebody else's computer. Speech, picture analysis, captions and
   search all run on the Mac. The app has no code that calls a web server.
 - **Where it stands:** early. It runs my own EOS R5 by cable and over Wi-Fi. Some parts have only met a simulated camera, and
@@ -48,6 +48,9 @@ the arrow keys, or type. This page is one too. Each heading below turns it by a 
 
 Canon hands out its developer kit on application. Clickstop doesn't wait for it. It sends the camera's own commands through Apple's ImageCaptureCore, and learns from the camera which values it
 accepts right now, so a dial can never offer an aperture that the lens doesn't have.
+
+![The shutter dial turning click by click while the live view and the histogram follow](img/clickstop/dial.webp)
+*The shutter dial, one click at a time. The picture and the histogram follow.*
 
 - **Everything the shoot needs:** exposure in M, Av, Tv, P and Fv, tap to focus, fine focus steps, focus stacks, brackets, intervals, Bulb, movies, and several cameras fired by one press.
 - **Light you can measure:** histogram, waveform, RGB parade, vectorscope and zones, on the live view and on photos, with measuring points that stay put between shots.
@@ -140,7 +143,7 @@ Choosing photos is a rhythm, and a spinner breaks it. Apple's usual path took 71
 
 <table>
 <tr>
-<td width="50%"><img src="img/clickstop/compare.jpg" alt="Two photos side by side with one shared zoom"><br><sub><b>Compare a burst.</b> Side by side with one shared zoom.</sub></td>
+<td width="50%"><img src="img/clickstop/compare.jpg" alt="Two photos side by side with one shared zoom"><br><sub><b>Compare a burst.</b> Side by side with one shared zoom. The app has already noticed that the right one is softer than its group.</sub></td>
 <td width="50%"><img src="img/clickstop/marking.jpg" alt="Marking zones on the filmstrip"><br><sub><b>Mark by touch or key.</b> Zones of any size for stars, flags and colors, with your own steps behind them.</sub></td>
 </tr>
 </table>
@@ -236,5 +239,5 @@ builds and every test passes on a Mac, and the running app is reviewed on screen
   for what the Mac understands, and App Intents for Shortcuts.
 
 ---
-Screenshots show the real app and its real pages with a simulated camera and my own published photos. Dates, lenses, exposure values and client marks are samples. Clickstop is an independent app, not affiliated with
+Screenshots show the real app and its real pages with a simulated camera and my own photos. The burst in the culling pictures is one photo, copied and in one frame blurred for the demo. Dates, lenses, exposure values and client marks are samples. Clickstop is an independent app, not affiliated with
 Canon, Adobe or Apple. © 2026 Charles Bingaman. All rights reserved.
