@@ -1,6 +1,6 @@
 # Clickstop: the whole photo studio on one Mac
 
-**Code:** [charlesbingaman/clickstop](https://github.com/charlesbingaman/clickstop) (public to read) · Role: product, design and build (solo, AI-assisted) · December 2026 ·
+**Code:** [charlesbingaman/clickstop](https://github.com/charlesbingaman/clickstop) (public to read) · Role: product, design and build (solo, AI-assisted) ·
 Swift · SwiftUI · USB and Wi-Fi camera protocols · Vision and Apple's on-device models · Noise encryption
 
 ![Clickstop's shooting screen above a machined aluminum lens ring](img/clickstop/hero.jpg)
@@ -216,12 +216,23 @@ flowchart LR
 - **The camera is replaceable.** The simulator answers at the lowest level, as a cable or a network would, so the whole app runs on it unchanged. Tests can fail any command, slow the link or pull it out.
 - **The logic needs no Mac.** 13 of the 15 modules don't depend on the app's screens, so most checks take seconds, and also run on Linux.
 
-### One day
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/clickstop/page/day-dark.svg"><img src="img/clickstop/page/day-light.svg" width="100%" alt="63 pull requests merged between 03:31 and 22:50, 26 of them by 09:30"></picture></p>
+### How I built it
+I wrote the brief, made the product decisions and tested with the camera in my hands. I worked with Claude Code, and held it to a standard: nothing reaches the main branch until the app
+builds and every test passes on a Mac, and the running app is reviewed on screen, not only in code.
 
-I wrote the brief, made the product decisions and tested with the camera in hand. Claude Code threads built in parallel, each owning one part of the app, and left what they learned in a shared memory.
-The main branch only accepts pull requests that build and pass every test on a Mac, and a separate thread reviewed the running app against
-the design system and sent back fixes. What stayed with me: the ring, the rule that a photo is never at risk, what runs on the device, and what felt wrong with the camera in hand. I sent back plenty.
+**Decisions that shaped it**
+- **A photo is never at risk.** This came first, and speed had to fit inside it.
+- **The thinking stays on the Mac.** I chose Apple's on-device models and my own algorithms over a cloud service.
+- **A ring only where a ring is right.** With the camera in hand, I kept rings for values you ride during a shoot, and moved settings you choose once into plain grids.
+- **Good enough gets sent back.** I turned down a look-alike of Apple's glass switch, because it wasn't the real thing.
+
+**Built on Apple's guidelines and its current tools**
+- **Structure follows the [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/):** a standard toolbar, menus, sheets, settings window and shortcuts, SF Symbols, and the system font for text.
+  Liquid Glass sits only on controls that float over the picture. The rings, with their large numerals and headings in the app's own typeface, are the deliberate exception, and VoiceOver can turn them like any slider.
+- **It respects the person's settings:** light and dark, Increase Contrast, Reduce Transparency and Reduce Motion.
+- **Modern Swift:** SwiftUI, with AppKit where the Mac needs it. 13 of the 15 modules compile in Swift 6 mode, where the compiler itself checks for data races.
+- **Apple's frameworks instead of packages:** ImageCaptureCore for the camera, Network for the pages on phones, VideoToolbox and IOSurface for the picture, CryptoKit for encryption, Vision, SpeechAnalyzer and Foundation Models
+  for what the Mac understands, and App Intents for Shortcuts.
 
 ---
 Screenshots show the real app and its real pages with a simulated camera and my own published photos. Dates, lenses, exposure values and client marks are samples. Clickstop is an independent app, not affiliated with

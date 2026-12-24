@@ -15,7 +15,7 @@ run the household's admin through 17 MCP tools. It can read and file, but no too
 [![Clickstop](case-studies/img/clickstop/hero.jpg)](case-studies/clickstop.md)
 A native Mac app that runs the camera by cable or Wi-Fi (Canon EOS today, more brands coming soon), puts an encrypted remote on any phone or tablet, shows the shoot to the client,
 listens, checks each photo for mistakes, and makes choosing fast: the next 45 megapixel photo is on screen in 5 ms. All of it runs on the Mac, with no account, server or upload.
-It speaks the camera's own protocol without the maker's developer kit. 50,000 lines of Swift, 587 tests, 63 merged pull requests on its first day.
+It speaks the camera's own protocol without the maker's developer kit. It is written in Swift and SwiftUI, follows Apple's Human Interface Guidelines, and every change has to pass 587 tests.
 [Case study](case-studies/clickstop.md) · [Code](https://github.com/charlesbingaman/clickstop)
 
 ## [FirstCall](case-studies/firstcall.md): why calls get transferred, what fixing it is worth, and the AI that fixes it
