@@ -1,149 +1,230 @@
-# Clickstop: a tethered camera app for the Mac that feels like a lens ring
+# Clickstop: the whole photo studio on one Mac
 
-**Code:** [charlesbingaman/clickstop](https://github.com/charlesbingaman/clickstop) (public to read) · Role: product, design and build (solo, AI-assisted) · First version built overnight, December 24, 2026 · Swift, SwiftUI, ImageCaptureCore, VideoToolbox
+**Code:** [charlesbingaman/clickstop](https://github.com/charlesbingaman/clickstop) (public to read) · Role: product, design and build (solo, AI-assisted) · December 2026 ·
+Swift · SwiftUI · USB and Wi-Fi camera protocols · Vision and Apple's on-device models · Noise encryption
 
 ![Clickstop's shooting screen above a machined aluminum lens ring](img/clickstop/hero.jpg)
 *The shooting screen over the object it is drawn from. The ring is a 3D render; the app is a real screenshot with a simulated camera and my own photos.*
 
-A click stop is the small catch that tells your fingers an aperture ring has reached its next value. Camera apps for the computer usually swap that
-feeling for menus. In Clickstop, every exposure value is a ring again: scroll it, drag it with a finger or turn it with the arrow keys,
-one click at a time.
+Clickstop runs a Canon camera from the Mac, by cable or over Wi-Fi. It shows the shoot to everyone in the room, watches the set for mistakes, and
+files and sorts every photo before the lights are off. All of it happens in the studio: no account, no server, no upload.
 
 ## TL;DR
-- **What it is:** a native Mac app that runs a Canon camera over USB, files every photo as it lands, and lets you choose the
-  good ones before the shoot is over. Live view, focus, brackets, focus stacks, import, culling, a photo library, a page for
-  the client's phone and a Lightroom Classic plug-in, in one window.
-- **What was hard:** it speaks Canon's USB protocol directly, without Canon's developer kit. It opens the next 45 megapixel photo in
-  5 ms. And it is built so that a loose cable, a full drive or a crash can't cost you a photo.
-- **How it was built:** I wrote the brief, made the product decisions and tested on my EOS R5. Five Claude Code threads
-  worked in parallel on shooting, import, library, design review and competitor research. The first commit was at
-  02:55, the first test on the real camera 14 minutes later, and by 09:30 there were 23 merged pull requests and 179 tests.
-- **Where it stands:** early. Connection, live view, exposure, tap to focus, capture and copying work on a real EOS R5. The rest has
-  been tested only with a simulated camera or sample files. [The full list is below](#what-is-tested-and-what-isnt).
+- **What it is:** a native Mac app for shooting with the camera connected: live view and full exposure control, a remote for any phone or tablet, a page for the client,
+  voice commands, assistants that check each photo, culling, import and a photo library, with a direct line into Lightroom Classic.
+- **What is under it:** Canon's camera protocol spoken directly over USB and over Wi-Fi, without Canon's developer kit. A 45 megapixel photo on screen 5 ms after
+  the key. End-to-end encryption that works in a browser without a certificate. 50,000 lines of Swift in 15 modules, 587 tests, no package dependencies.
+- **Why it runs on the device:** a client's unreleased product or a portrait session has no business on somebody else's computer. Speech, picture analysis, captions and
+  search all run on the Mac. The app has no code that calls a web server.
+- **Where it stands:** early. The core works on my own EOS R5. Other parts have only met a simulated camera, and
+  [the last table says which](#proof-what-is-measured-and-what-is-tested).
 
-## The problem
-In a studio the camera is wired to a computer so everyone can see each photo large, seconds after it is taken. That cable
-has three jobs behind it: control the camera, choose the photos, and file them. I wanted one app that does all three, that
-is as quick from the keyboard as it is by touch, and that hands the result to Lightroom without an export step. I also wanted it to be
-good to look at, because it stays on screen all day.
+<br>
 
-## Approach and key decisions
-- **One control, borrowed from the lens.** Shutter, aperture, ISO, compensation and color temperature are rings with engraved
-  marks and a blue index dot. Scroll over one, drag it, use the arrows or type a value: it is always the same object, with the same
-  stops as the camera.
-- **Not everything is a ring.** After trying it on the real camera I drew a line: values you ride during a shoot stay rings, and settings you choose
-  once, such as file format or drive mode, are plain grids.
-- **Photos are never at risk.** Clickstop has no command that deletes a photo from the card. It never overwrites a file, and rejecting a photo only marks it.
-  Speed work had to fit inside those rules.
-- **Apple's rules for structure, ours for character.** Standard toolbar, menus, sheets and shortcuts, and Liquid Glass only on
-  controls that float over the picture. The brand shows in the rings, the large numerals and one blue.
-- **Fake the camera first.** A simulated camera answers the same USB commands as a real one, with a loose cable and a dying battery on
-  request. That is what made overnight work possible without a camera on the desk.
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/clickstop/page/1-idea-dark.svg"><img src="img/clickstop/page/1-idea-light.svg" width="100%" alt="Idea, on the ring of sections"></picture>
 
-## What it does
+## Idea: powerful tools, joined up, that stay in the room
+
+A studio shoot usually runs on a chain of separate tools: one program holds the camera, another chooses photos, a cloud gallery shows them to the client, another
+app is the remote control. Each link is good, but the chain is slow, and photos leave the room on the way.
+
+I wanted to see what happens when one app takes in all of it, adapts to what is already on the table (any phone, any second screen, Lightroom, Apple's Shortcuts) and does the thinking
+locally. That is how I think good software will be built: join powerful tools together, bend them to the job, and keep processing and privacy on the device,
+even when the code is there for anyone to read.
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/clickstop/page/map-dark.svg"><img src="img/clickstop/page/map-light.svg" width="640" alt="Clickstop on the Mac, with the camera, voice, screens, phones, drive, Lightroom and Shortcuts around it, all on the studio's own network"></picture></p>
+
+*Solid lines are cables or the Mac itself. Dotted lines cross the studio's own network.*
+
+A click stop is the small catch that tells your fingers a lens ring has reached its next value. Every exposure value in Clickstop is such a ring: scroll it, drag it with a finger, turn it with
+the arrow keys, or type. This page is one too. Each heading below turns it by a click.
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/clickstop/page/2-cable-dark.svg"><img src="img/clickstop/page/2-cable-light.svg" width="100%" alt="Cable, on the ring of sections"></picture>
+
+## Cable: speaking the camera's own language
+
 ![Turning the shutter speed ring, with the live view following](img/clickstop/dial.webp)
 *Scrolling over the shutter speed. The picture follows each stop.*
 
+Canon hands out its developer kit on application. Clickstop doesn't wait for it. It sends the camera's own commands through Apple's ImageCaptureCore, and learns from the camera which values it
+accepts right now, so a dial can never offer an aperture that the lens doesn't have.
+
+- **Everything the shoot needs:** exposure in M, Av, Tv, P and Fv, tap to focus, fine focus steps, focus stacks, brackets, intervals, Bulb, movies, and several cameras fired by one press.
+- **Light you can measure:** histogram, waveform, RGB parade, vectorscope and zones, on the live view and on photos, with measuring points that stay put between shots.
+- **Protocol work:** the command codes come from reading [libgphoto2](https://github.com/gphoto/libgphoto2), whose authors worked them out over years; no code is copied. The rest showed up on the wire.
+  Apple's header and documentation disagree on the order of two values in one callback, so the app recognizes the camera's answer by its byte layout. The R5 announces each photo once per memory card,
+  so my first try with the real camera saved everything twice. Asking for one particular property can hang a camera, so the app never does.
+
 <table>
 <tr>
-<td width="50%"><img src="img/clickstop/assistants.jpg" alt="Live view with focus peaking and a histogram"><br><sub><b>See before you shoot:</b> focus peaking, false color, highlights and a histogram on the live view.</sub></td>
-<td width="50%"><img src="img/clickstop/focus-stack.jpg" alt="Focus stack panel over the live view"><br><sub><b>Stack focus:</b> set the near and far points on the live view and let the camera walk between them.</sub></td>
-</tr>
-<tr>
-<td width="50%"><img src="img/clickstop/grid.jpg" alt="Camera settings as grids"><br><sub><b>Settings that rarely change:</b> file format, white balance, drive and metering are one click away, in plain grids.</sub></td>
-<td width="50%"><img src="img/clickstop/marking.jpg" alt="Marking zones on the filmstrip"><br><sub><b>Mark by touch:</b> up to six sets of zones for stars, flags and colors. Size, icon, color and key are all yours.</sub></td>
-</tr>
-<tr>
-<td width="50%"><img src="img/clickstop/import.jpg" alt="Import screen grouping a card into shoots"><br><sub><b>Import a card:</b> photos are grouped by day and by pauses, so a morning and an afternoon become two shoots to name.</sub></td>
-<td width="50%"><img src="img/clickstop/library.jpg" alt="Photo library"><br><sub><b>Find a photo:</b> every shoot in one library, with searches such as <code>iso&gt;800 lens:50 is:pick</code>.</sub></td>
-</tr>
-<tr>
-<td width="50%"><img src="img/clickstop/compare.jpg" alt="Two photos side by side with one shared zoom"><br><sub><b>Compare a burst:</b> side by side with one shared zoom. K keeps this photo and rejects the rest.</sub></td>
-<td width="50%"><img src="img/clickstop/client.jpg" alt="Client page on two phones"><br><sub><b>Show the client:</b> a page on their phone with hearts and notes, over the studio network. Nothing is uploaded.</sub></td>
+<td width="50%"><img src="img/clickstop/assistants.jpg" alt="Live view with focus peaking and a histogram"><br><sub><b>See before you shoot.</b> Focus peaking, false color, highlights and a histogram on the live view.</sub></td>
+<td width="50%"><img src="img/clickstop/focus-stack.jpg" alt="Focus stack panel over the live view"><br><sub><b>Stack focus.</b> Set the near and far points and let the camera walk between them.</sub></td>
 </tr>
 </table>
+
+Read the code: [PTP.swift](https://github.com/charlesbingaman/clickstop/blob/main/Sources/CanonPTP/PTP.swift), [CameraSession.swift](https://github.com/charlesbingaman/clickstop/blob/main/Sources/CanonPTP/CameraSession.swift), [Scopes.swift](https://github.com/charlesbingaman/clickstop/blob/main/Sources/LiveTools/Scopes.swift)
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/clickstop/page/3-wireless-dark.svg"><img src="img/clickstop/page/3-wireless-light.svg" width="100%" alt="Wireless, on the ring of sections"></picture>
+
+## Wireless: the same session without the cable
+
+Over Wi-Fi the camera speaks the same commands in different envelopes. So Wi-Fi is one new transport, about 800 lines, and everything above it stayed as it was: live view, dials, series and copying don't know
+which one they are on.
+
+- **Finding it:** the Mac searches the network (SSDP), then opens two TCP connections (PTP/IP). The first time, someone presses OK on the camera. After that it knows the Mac.
+- **Leaving and coming back:** out of reach, photos stay on the card and are copied when the camera returns. Half a file is never accepted, and no command is ever sent twice.
+- **Cable first:** if both are there, the cable takes over by itself, because it is faster.
+
+So far this has run against a simulated camera behind real network connections, with weak, cut and silent links. My own R5 comes next.
+
+Read the code: [WirelessTransport.swift](https://github.com/charlesbingaman/clickstop/blob/main/Sources/Wireless/WirelessTransport.swift), [PTPIP.swift](https://github.com/charlesbingaman/clickstop/blob/main/Sources/Wireless/PTPIP.swift), and
+[the tests that cut the link in the middle of a photo](https://github.com/charlesbingaman/clickstop/blob/main/Tests/WirelessTests/WirelessTests.swift)
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/clickstop/page/4-screens-dark.svg"><img src="img/clickstop/page/4-screens-light.svg" width="100%" alt="Screens, on the ring of sections"></picture>
+
+## Screens: everyone sees it, nobody uploads it
+
+![The remote control on a phone and a tablet](img/clickstop/remote.jpg)
+*The remote on a phone and a tablet. Scan a code on the Mac and it opens in the browser: nothing to install, on any brand of phone.*
+
+- **Control from any phone or tablet:** live view with tap to focus, the dials, the shutter with a timer, and the last photos with stars. One page of about 80 KB.
+- **A page for the client:** hearts, and notes pinned to a spot in the photo, which arrive in the app at once.
+- **A second display:** the newest photo or the live view, full size, without controls.
+
+![The client's page on a tablet and a phone](img/clickstop/client.jpg)
+*The client's page. Tapping the picture leaves a numbered note exactly there.*
+
+**The hard part was the lock.** Browsers offer their own encryption only to sites with a certificate, and a Mac on a studio network can't have one without installing something on every guest's phone.
+So the page brings its own: the [Noise protocol](https://noiseprotocol.org) (IK, Curve25519, ChaCha20-Poly1305, SHA-512), in the browser on one side and Apple's CryptoKit on the other, tested against
+published values. For the remote, the code in the QR link lets in one device and is then used up, ten wrong numbers turn typing off, and a recorded message is refused when it is sent again. The photographer sees who is in and can remove
+them. Neither page can delete a photo.
+
+What remains: the page itself first arrives over plain HTTP, so someone who controls the network could swap it. The app's documentation says so, and says what to do about it.
+
+Read the code: [NoiseReply.swift](https://github.com/charlesbingaman/clickstop/blob/main/Sources/ClientPage/NoiseReply.swift), [LockedPage.swift](https://github.com/charlesbingaman/clickstop/blob/main/Sources/ClientPage/LockedPage.swift), and
+[the tests that try to break in](https://github.com/charlesbingaman/clickstop/blob/main/Tests/ClientPageTests/LockedPageTests.swift)
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/clickstop/page/5-assistant-dark.svg"><img src="img/clickstop/page/5-assistant-light.svg" width="100%" alt="Assistant, on the ring of sections"></picture>
+
+## Assistant: a second pair of eyes that never leaves the Mac
+
+Shooting is a two-person job that is often done by one. The assistants take the second person's part: they watch, and they say something. They never mark, move or delete a photo.
+
+- **Watch the set.** Each new photo is compared with the approved one. A bumped tripod, a flash that didn't fire, a color shift or a moved prop shows up as a few words under the photo.
+- **Find dust and hair.** A tour from speck to speck at full size. On ten product photos with planted flaws it found all 28 hairs and 74% of the specks. Apple's language model couldn't see them at all, so this is
+  [a search of my own](https://github.com/charlesbingaman/clickstop/blob/main/Sources/Assist/SpotFinder.swift).
+- **Follow a group.** It keeps track of every face through a series and says who has no good photo yet.
+- **Listen.** "Camera, next set, two stops down, mark that one" is recognized on the Mac and [turned into commands](https://github.com/charlesbingaman/clickstop/blob/main/Sources/Assist/SpokenCommand.swift). Of 36 recorded sentences it understood 32 and got none wrong.
+  My first live try went less well, and I am working on that now.
+- **Describe.** Captions, keywords and plain-word search (`red dress, laughing, looking left`) from Apple's on-device model.
+- **Learn my taste.** After 25 groups of similar photos it starts to suggest by what I pick, but only once that beats the standard rules on my own past choices. It gives its reasons.
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/clickstop/page/6-choose-dark.svg"><img src="img/clickstop/page/6-choose-light.svg" width="100%" alt="Choose, on the ring of sections"></picture>
+
+## Choose: 5 ms from key to photo
 
 ![Culling a burst with the arrow keys](img/clickstop/cull.webp)
 *Culling with the keyboard: arrows to move, K to keep one photo of a burst and reject the rest, P to pick, 5 for five stars.*
 
-It also takes brackets, focus stacks, intervals and Bulb exposures, saves whole setups to Option-1 to 9, reads a barcode in the
-live view to name the next set, keeps a second copy on another drive, and sends photos to Lightroom Classic with
-their marks and a develop preset.
+Choosing photos is a rhythm, and a spinner breaks it. Apple's usual path took 71 ms to open a 45 megapixel JPEG and then blocked the window for another 57 ms to show it. Clickstop
+[opens photos on the Mac's video hardware](https://github.com/charlesbingaman/clickstop/blob/main/Sources/Clickstop/PhotoDecoder.swift), hands them to the screen
+[as shared memory](https://github.com/charlesbingaman/clickstop/blob/main/Sources/Clickstop/Picture.swift) and prepares the next ones before you get there. RAW files are as quick, because Canon stores a full-size JPEG inside each one.
 
-I listed 31 features of competing tethering apps from their own web pages. Clickstop has 25 of them, two only in part. Missing are several cameras
-at once, wireless, control from an iPhone or iPad, scripting, shared sessions, and white balance shift.
+<table>
+<tr>
+<td width="50%"><img src="img/clickstop/compare.jpg" alt="Two photos side by side with one shared zoom"><br><sub><b>Compare a burst.</b> Side by side with one shared zoom.</sub></td>
+<td width="50%"><img src="img/clickstop/marking.jpg" alt="Marking zones on the filmstrip"><br><sub><b>Mark by touch or key.</b> Zones of any size for stars, flags and colors, with your own steps behind them.</sub></td>
+</tr>
+</table>
 
-## Four hard problems
-**1. Talking to a Canon without Canon.** Canon hands out its developer kit on application. Clickstop doesn't wait for it: it sends
-the camera's own USB commands through Apple's ImageCaptureCore framework. The protocol isn't published. I learned the command codes from
-[libgphoto2](https://github.com/gphoto/libgphoto2), whose authors worked them out over years, and copied no code. Some things only showed up
-on the wire. Apple's header file and documentation disagree on the order of two values in one callback, so Clickstop recognizes the camera's
-answer by its exact byte layout instead. The R5 announces each photo once per memory card, so my first try with the real camera saved every photo twice.
-Asking for one particular property can hang a camera, so the app never does.
+<br>
 
-**2. The next photo in 5 ms.** Culling is a rhythm, and a spinner breaks it. Apple's usual image path took 71 ms for a 45 megapixel JPEG, then
-blocked the window for another 57 ms to put it on screen. Clickstop decodes on the Mac's video hardware (39 ms, about 60 photos a second with four
-at once), hands the result to the screen as shared memory (under 1 ms), and opens the next photos before you reach them.
-From arrow key to sharp photo it takes 5 ms at the median and 9 ms at worst, over 64 photos. RAW files are fast too, because it reads the
-full-size JPEG that Canon stores inside each one.
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/clickstop/page/7-keep-dark.svg"><img src="img/clickstop/page/7-keep-light.svg" width="100%" alt="Keep, on the ring of sections"></picture>
 
-**3. Never losing a photo.** Every copy is written under a temporary name, pushed all the way to the drive, read back and compared. Only then
-does it get its real name, and only if that name is free. If the cable falls out, the app reconnects, finishes the copy it was making, and
-collects whatever was shot in the meantime. With the simulated camera and six cable drops in the middle of a series, 16 of 16 photos arrived.
+## Keep: a photo is safe before it has a name
 
-**4. Testing a camera app without a camera.** The simulator is a small state machine that speaks the same protocol at the same level as the USB cable, so
-the whole app runs on it unchanged. Tests can make any command fail on purpose, slow the cable down or pull it out. The camera-independent parts
-also build on Linux, which keeps a logic check to seconds.
+<table>
+<tr>
+<td width="50%"><img src="img/clickstop/import.jpg" alt="Import screen grouping a card into shoots"><br><sub><b>Import a card.</b> Photos are grouped by day and by pauses, so a morning and an afternoon become two shoots to name.</sub></td>
+<td width="50%"><img src="img/clickstop/library.jpg" alt="Photo library"><br><sub><b>Find a photo.</b> Every shoot in one library, with searches such as <code>iso&gt;800 lens:50 is:pick</code>.</sub></td>
+</tr>
+</table>
 
-## Measured, on real hardware
-| | Result | Measured on |
+Speed had to fit inside three rules: no command that deletes a photo from the card, no file ever overwritten, and "reject" only marks.
+
+- **Every copy is proven.** It is written [under a temporary name](https://github.com/charlesbingaman/clickstop/blob/main/Sources/Cameras/PhotoStore.swift), pushed all the way to the drive, read back and compared. Only then does it get its real name, and only if that name is free.
+- **A loose cable costs nothing.** The app reconnects, finishes the copy and collects what was shot in the meantime. With six cable drops in the middle of a series, 16 of 16 photos arrived.
+- **It hands over cleanly.** Dated folders, a second copy on another drive, and photos placed in Lightroom Classic with their marks, captions and a develop preset. 17 Shortcuts actions and an AppleScript dictionary open the rest:
+
+```applescript
+tell application "Clickstop"
+    set aperture to "8"
+    set newPhoto to take photo
+    set stars of newPhoto to 5
+end tell
+```
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/clickstop/page/8-proof-dark.svg"><img src="img/clickstop/page/8-proof-light.svg" width="100%" alt="Proof, on the ring of sections"></picture>
+
+## Proof: what is measured and what is tested
+
+| Measured on real hardware | Result | On |
 |---|---|---|
-| Connect to the camera | 1.5 s median | EOS R5 |
 | Live view | 28 frames a second | EOS R5 |
 | Change a setting | 9 ms median | EOS R5 |
-| Copy a photo over the cable | 28 MB/s, limited by a USB 2 cable | EOS R5 |
-| Arrow key to a sharp 45 MP photo | 5 ms median, 9 ms worst | MacBook Pro, M5 Pro |
+| Copy a photo over the cable | 28 MB/s, the limit of my USB 2 cable | EOS R5 |
+| Arrow key to a sharp 45 MP photo | 5 ms median, 9 ms worst of 64 | MacBook Pro, M5 Pro |
 | Open a library of 412 photos | 0.3 to 0.5 s | MacBook Pro, M5 Pro |
-| Import, with every copy read back | 1.9 GB/s, internal drive | MacBook Pro, M5 Pro |
+| Import, with every copy read back | 1.9 GB/s | MacBook Pro, M5 Pro |
 
-## One night, five threads
-![23 pull requests merged between 02:55 and 09:30](img/clickstop/night.png)
-*Each bar is a merged pull request. From 04:24 on, the threads worked without me.*
+| Tested how | What |
+|---|---|
+| **On my EOS R5** | Connecting, live view, exposure, tap to focus, taking and copying photos, shutter count |
+| **On my phone** | The remote control. Its encryption came afterwards and has run in Chromium, Firefox and WebKit, not yet on a phone |
+| **Simulated camera only** | Wi-Fi, series, focus stacks, Bulb, movies, several cameras, reconnecting, battery and drive warnings |
+| **Sample photos or recordings only** | Import, culling, library, all assistants, voice commands |
+| **Not yet** | EOS R5 C and 5DS R, photos arriving in a working Lightroom catalog, a paid shoot |
 
-I run a project like this as a lead with a small team of agents. Each thread owned one part of the app and its files, wrote down what it learned
-in a shared memory, and worked on its own branch. Main accepts only pull requests that build and pass every test on a Mac. A
-separate thread reviewed screenshots of the running app against the design system and Apple's guidelines and sent back fixes. The
-decisions stayed with me: the name and brand, the ring, the folder rule, which features came first, and what felt wrong with the camera in hand.
-
-## Architecture
+### Architecture
 ```mermaid
 flowchart LR
-  R5[Canon camera] <-->|USB| ICC[Apple ImageCaptureCore]
-  ICC <--> PTP[CanonPTP: commands and events]
-  SIM[CameraSimulator: loose cable, low battery] <--> PTP
-  PTP <--> CAM[Cameras: what the app asks of any camera, series, focus, checked copies]
-  CAM <--> APP[Clickstop: SwiftUI app, rings, live view, culling]
-  LT[LiveTools: peaking, false color, guides] --> APP
-  ING[Ingest: groups a card into shoots] --> APP
-  LIB[Library: search, bursts, photo facts] --> APP
-  APP --> SH[Shoots: folders, names, marks]
-  SH --> DISK[(Dated folders on the Mac)]
-  SH --> LR[Lightroom Classic plug-in]
-  APP --> CP[ClientPage: hearts and notes on a phone]
+  subgraph camera[Reaching the camera]
+    USB[USB through ImageCaptureCore] --> PTP
+    WIFI[Wireless: PTP/IP over TCP] --> PTP
+    SIM[CameraSimulator] -.-> PTP
+    PTP[CanonPTP: commands, events, values] --> CAM[Cameras: any camera, series, checked copies]
+  end
+  CAM --> APP[Clickstop: the SwiftUI app]
+  LIVE[LiveTools: scopes, peaking, guides] --> APP
+  ASSIST[Assist: set, dust, groups, speech, taste] --> APP
+  LIB[Library and Ingest: facts, bursts, search, import] --> APP
+  APP --> SHOOTS[Shoots: folders, names, marks] --> LR[Lightroom Classic]
+  APP --> PAGE[ClientPage: encrypted remote and client pages]
+  APP --> AUTO[Automation: Shortcuts and AppleScript]
 ```
-Canon's codes live in one module. The screens only know "a camera", so a second brand means a second module and not a second app. The app is
-21,000 lines of Swift in nine modules, with no third-party packages.
+- **Canon lives in one module.** The screens only know "a camera", so a second brand is a second module and not a second app.
+- **The camera is replaceable.** The simulator answers at the lowest level, as a cable or a network would, so the whole app runs on it unchanged. Tests can fail any command, slow the link or pull it out.
+- **The logic needs no Mac.** 13 of the 15 modules don't depend on the app's screens, so most checks take seconds, and also run on Linux.
 
-## What is tested, and what isn't
-| How | What |
-|---|---|
-| **On a real EOS R5** | Connecting, live view, exposure settings, tap to focus, taking photos, copying them, shutter count |
-| **With the simulated camera only** | Series, focus stacks, Bulb, movies, setups, reconnecting, battery and drive warnings |
-| **With sample files only** | Import from cards, culling, the library, hints for closed eyes and missed focus |
-| **Not yet** | EOS R5 C and 5DS R, a real Lightroom catalog (tested against a stand-in), a paid shoot |
+### One day
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/clickstop/page/day-dark.svg"><img src="img/clickstop/page/day-light.svg" width="100%" alt="63 pull requests merged between 03:31 and 22:50, 26 of them by 09:30"></picture></p>
 
-The hints for closed eyes and missed focus are words next to a photo. They never mark one.
+I wrote the brief, made the product decisions and tested with the camera in hand. Claude Code threads built in parallel, each owning one part of the app, and left what they learned in a shared memory.
+The main branch only accepts pull requests that build and pass every test on a Mac, and a separate thread reviewed the running app against
+the design system and sent back fixes. What stayed with me: the ring, the rule that a photo is never at risk, what runs on the device, and what felt wrong with the camera in hand. I sent back plenty.
 
 ---
-Screenshots show the real app with a simulated camera and my own published photos. Their dates, lenses and exposure values are samples, and the bursts are copies of single photos. Clickstop is an independent app, not affiliated with
-Canon or Adobe. © 2026 Charles Bingaman. All rights reserved.
+Screenshots show the real app and its real pages with a simulated camera and my own published photos. Dates, lenses, exposure values and client marks are samples. Clickstop is an independent app, not affiliated with
+Canon, Adobe or Apple. © 2026 Charles Bingaman. All rights reserved.
