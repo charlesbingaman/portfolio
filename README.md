@@ -29,7 +29,7 @@ It files itself, builds your timeline, claims and connections with evidence, bri
 A native Mac app that runs a Canon camera over USB, files every photo as it lands and makes choosing them fast: the next
 45 megapixel photo is on screen in 5 ms. It speaks Canon's protocol without Canon's developer kit, and it is built so that a loose
 cable can't cost a photo. First version built overnight by five parallel agent threads: 23 merged pull requests, 179 tests. The code is public.
-[Case study](case-studies/clickstop.md) · [Code](https://github.com/charlesbingaman/clickstop)
+[Case study](case-studies/clickstop.md) · [Code](https://github.com/charlesbingaman/open-tether)
 
 ## [Kindred](case-studies/kindred.md): volunteer once, qualify everywhere
 [![Kindred](case-studies/img/kindred/hero.jpg)](case-studies/kindred.md)

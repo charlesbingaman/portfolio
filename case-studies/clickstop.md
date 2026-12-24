@@ -1,6 +1,6 @@
 # Clickstop: a tethered camera app for the Mac that feels like a lens ring
 
-**Code:** [charlesbingaman/clickstop](https://github.com/charlesbingaman/clickstop) (public to read) · Role: product, design and build (solo, AI-assisted) · First version built overnight, December 24, 2026 · Swift, SwiftUI, ImageCaptureCore, VideoToolbox
+**Code:** [charlesbingaman/open-tether](https://github.com/charlesbingaman/open-tether) (public to read) · Role: product, design and build (solo, AI-assisted) · First version built overnight, December 24, 2026 · Swift, SwiftUI, ImageCaptureCore, VideoToolbox
 
 ![Clickstop's shooting screen above a machined aluminum lens ring](img/clickstop/hero.jpg)
 *The shooting screen over the object it is drawn from. The ring is a 3D render; the app is a real screenshot with a simulated camera and my own photos.*
