@@ -17,7 +17,7 @@ files and sorts every photo before the lights are off. All of it happens in the 
   the key. End-to-end encryption that works in a browser without a certificate. 50,000 lines of Swift in 15 modules, 587 tests, no package dependencies.
 - **Why it runs on the device:** a client's unreleased product or a portrait session has no business on somebody else's computer. Speech, picture analysis, captions and
   search all run on the Mac. The app has no code that calls a web server.
-- **Where it stands:** early. The core works on my own EOS R5. Other parts have only met a simulated camera, and
+- **Where it stands:** early. It runs my own EOS R5 by cable and over Wi-Fi. Some parts have only met a simulated camera, and
   [the last table says which](#proof-what-is-measured-and-what-is-tested).
 
 <br>
@@ -77,7 +77,7 @@ which one they are on.
 - **Leaving and coming back:** out of reach, photos stay on the card and are copied when the camera returns. Half a file is never accepted, and no command is ever sent twice.
 - **Cable first:** if both are there, the cable takes over by itself, because it is faster.
 
-So far this has run against a simulated camera behind real network connections, with weak, cut and silent links. My own R5 comes next.
+My own R5 works over Wi-Fi. Weak, cut and silent links are tested with a simulated camera behind real network connections.
 
 Read the code: [WirelessTransport.swift](https://github.com/charlesbingaman/clickstop/blob/main/Sources/Wireless/WirelessTransport.swift), [PTPIP.swift](https://github.com/charlesbingaman/clickstop/blob/main/Sources/Wireless/PTPIP.swift), and
 [the tests that cut the link in the middle of a photo](https://github.com/charlesbingaman/clickstop/blob/main/Tests/WirelessTests/WirelessTests.swift)
@@ -189,11 +189,12 @@ end tell
 
 | Tested how | What |
 |---|---|
-| **On my EOS R5** | Connecting, live view, exposure, tap to focus, taking and copying photos, shutter count |
-| **On my phone** | The remote control. Its encryption came afterwards and has run in Chromium, Firefox and WebKit, not yet on a phone |
-| **Simulated camera only** | Wi-Fi, series, focus stacks, Bulb, movies, several cameras, reconnecting, battery and drive warnings |
+| **On my EOS R5** | Control by cable and over Wi-Fi, live view that turns with vertical photos, exposure, tap to focus, taking and copying photos, shutter count, photos arriving in Lightroom |
+| **On my iPhone** | The remote control |
+| **In Chromium, Firefox and WebKit** | The encryption of the remote and the client page |
+| **Simulated camera only** | Wi-Fi with a poor connection, series, focus stacks, Bulb, movies, several cameras, reconnecting, battery and drive warnings |
 | **Sample photos or recordings only** | Import, culling, library, all assistants, voice commands |
-| **Not yet** | The R5 C and 5DS R with a camera in hand, photos arriving in a working Lightroom catalog, a paid shoot |
+| **Not yet** | The R5 C and 5DS R with a camera in hand, a paid shoot |
 
 ### Architecture
 ```mermaid
