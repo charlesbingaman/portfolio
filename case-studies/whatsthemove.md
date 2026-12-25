@@ -95,7 +95,7 @@ The site is now a showcase, so it keeps no accounts and calls no paid AI. A stan
 | **The spending cap held** | 40 calls at once against room for 7, on the local file version only |
 | **The browser loads only what it should** | The live site sends a content security policy that blocks outside scripts |
 
-| Not done or not proven | |
+| Not done or not proven | Where it stands |
 |---|---|
 | **Phone layout** | The row of tabs runs off the side of a narrow screen |
 | **The landing page** | It still promises dates, comments, RSVP and live votes, which the demo does not have and in part never had |
