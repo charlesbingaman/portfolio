@@ -24,7 +24,7 @@ Maria has come back from her sister's wedding in Mexico to $186 of roaming charg
 
 This page follows her from start to end. She is one of the practice calls in the app, and everything about her is made up. So is Northwind Telecom, the phone company she is calling. A workshop for a large telecommunications company was behind this project.
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/map-dark.svg"><img src="img/firstcall/page/map-light.svg" width="100%" alt="The browser sends text to the FirstCall server, which blacks out PINs and cards, holds limits and caps AI cost. Claude, a speech service and a database are connected to it"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/map-dark.svg"><img src="img/firstcall/page/map-light.svg" width="640" alt="The browser sends text to the FirstCall server, which blacks out PINs and cards, holds limits and caps AI cost. Claude, a speech service and a database are connected to it"></picture></p>
 
 *A solid line is used on every call. A dotted line is used only sometimes: speech with voice, Claude while the day's AI budget lasts.*
 
@@ -54,7 +54,7 @@ A hand-off costs a second agent's minutes, sometimes a repeat call, and sometime
 With the middle set of assumptions, the model says the changes are worth $25.7M a year, or $56.4M over three years after their cost. With the cautious set, $16.7M over three years. These are modeled results, not savings anyone has made.
 
 ![A chart of how much each input moves the three-year value](img/firstcall/case.jpg)
-*Each bar moves one input by 20%. In this model the case holds unless the changes deliver less than 8% of what was planned, which says as much about the assumptions as about the changes.*
+*The four inputs that move the three-year value most. Each bar moves one input by 20%. In this model the case holds unless the changes deliver less than 8% of what was planned, which says as much about the assumptions as about the changes.*
 
 More authority isn't free. A higher limit on bill credits means fewer hand-offs and more money given away.
 
