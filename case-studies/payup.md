@@ -22,7 +22,7 @@ TypeScript · Next.js · Postgres · Claude API · Model Context Protocol
 
 ## Bill: one amount that everyone has to agree on
 
-Maya pays $53.74 for groceries. Four people live in the flat, she had guests, and by the weekend nobody remembers who owes what.
+Maya pays $53.74 for groceries. Four people live in the flat, she had guests, and a week later nobody remembers who owes what.
 
 This page follows that bill. In each heading, orange is Maya's block. **Filled** means owed, **empty** means paid back, and **dashed** means waiting for a person.
 
@@ -31,7 +31,7 @@ This page follows that bill. In each heading, orange is Maya's block. **Filled**
 *The four blocks are PayUp. Orange is what only a person does, thin lines are machines, and the dotted line is the money, which never passes through PayUp.*
 
 ![Three phone screens: a flat's balance and bills, a shopping list, and chores that take turns](img/payup/phones.jpg)
-*The same flat on a phone. The shopping list sorts itself by aisle, and chores move to the next person.*
+*The same flat on a phone. The list sorts itself by aisle, and chores take turns.*
 
 <br>
 
@@ -46,7 +46,7 @@ This page follows that bill. In each heading, orange is Maya's block. **Filled**
 - **It can still be wrong.** A misread amount can land in the draft. That is why it is a draft, and why a person saves it.
 - **Receipts work too,** as a photo or PDF. The file's first bytes decide what it is, not its name.
 
-**Paying for the call.** A limit that checks the total, makes the call and then adds the cost has a hole: requests that arrive together all see the same total, and all pass. PayUp takes the worst-case price out of the budget before the call, in one database statement, and corrects it afterwards. If the call fails, the estimate stays. The count may be too high, never too low.
+**Paying for the call.** A limit that checks the total, makes the call and then adds the cost has a hole: requests that arrive together all see the same total, and all pass. PayUp takes the worst-case price out of the budget before the call, in one database statement, and corrects it afterwards. If the call fails, the estimate stays.
 
 <br>
 
@@ -86,7 +86,7 @@ Now debts are kept per currency, and conversion happens only for display, in one
 Smart Settle adds up what each person owes and is owed, then matches the largest debt with the largest credit until nothing is left. One payment can replace several debts.
 
 ![Two payments with their reasons: €73.23 to Ines and £9.50 to Priya](img/payup/settle.jpg)
-*Maya makes one payment in euros and one in pounds. Each says why it is that amount.*
+*Maya owes Ines €116.20, and the others owe Maya €42.97 between them. One payment of €73.23 covers both. The pounds stay a separate payment.*
 
 - **Fewer, not always the fewest.** In some groups a cleverer match would save one more payment. I kept the method that is easy to explain.
 - **Pounds don't cancel euros.** That can cost an extra payment, but nobody's debt depends on today's exchange rate.
@@ -145,13 +145,13 @@ flowchart LR
   N --> F[Exchange rates, two sources]
   N --> M[Email, in the reader's language]
 ```
-- **Balances are never stored.** They are worked out from bills and confirmed payments each time. That costs a query, and there is no saved total that can go stale.
+- **Balances are never stored.** They are worked out from bills and confirmed payments each time. No saved total can go stale.
 
 ### How I built it
 I made the product and design decisions and worked with Claude Code on the code. Type checks, unit tests and a production build run on every pull request that touches code.
 
 - **I decided** that nothing automatic may finish a money matter. The drafts, the confirmations and Claude's tools all follow from that.
-- **I checked** by clicking through the running app. Scripted clicks once passed on a list where every real click failed.
+- **I checked** by clicking through the running app. Scripted clicks had passed on a list where every real click failed.
 - **I removed** sounds after building them. They were there to finish a list, and nobody needed them.
 
 ---
