@@ -1,4 +1,4 @@
-# charlesbingaman.com: my site and photo library
+# My sites: two websites, one photo library
 
 My personal website and my photography site, fed by one private photo library. Visitors see galleries, clients pick their favorites, and I edit both sites from one place. I designed and built them.
 
@@ -125,7 +125,7 @@ Every night the original files and an encrypted copy of the database go to a sec
 flowchart LR
   A[My admin] --> V[Photo site, Next.js on Vercel]
   W[Visitors and clients] --> CF[Cloudflare]
-  CF -->|/photography| V
+  CF -->|"/photography"| V
   CF -->|everything else| S[Personal site, static Astro]
   S -. read-only export at build .-> V
   V --> DB[(Postgres with pgvector)]
