@@ -19,7 +19,7 @@ My personal website and my photography site, fed by one private photo library. V
 
 ## Sites: two addresses, one place to edit
 
-The photo site at `/photography` holds the library and the admin. My personal site is a set of ready-made files that asks the library for what it needs through a read-only door, and checks what comes back before it builds.
+The photo site at `/photography` holds the library and the admin. My personal site is a set of ready-made files that asks the library for what it needs, can only read from it, and checks what comes back before it builds.
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/photo-site/page/map-dark.svg"><img src="img/photo-site/page/map-light.svg" width="640" alt="My photos go into a private photo library. Every upload goes to paid AI services and into a nightly backup. From the library come the galleries I publish, the client pages I share, and my personal site"></picture></p>
 
@@ -72,7 +72,7 @@ Typing what you remember, such as chalk cliffs over green water, searches by mea
 ![A client page with three of the photos ticked and a download button](img/photo-site/proofing.jpg)
 *A client ticks the pictures they want, then downloads them or asks for an emailed link. The project and the client are invented.*
 
-A project can be public, open by a password link, or tied to named accounts. It can ask for favorites first, expire, and offer downloads small, full-size or not at all. 
+A project can be public, open by a password link, or tied to named accounts. It can ask for favorites first, expire, and offer downloads small, full-size or not at all.
 
 <br>
 
@@ -82,7 +82,7 @@ A project can be public, open by a password link, or tied to named accounts. It 
 
 Edits to the personal site are kept as a draft. Publish shows what will change, saves a version I can go back to, and rebuilds the site. The pictures and places it takes from the library update when the library does.
 
-Claude, the AI assistant, can connect to the admin. A test holds the line between the two columns.
+Claude, the AI assistant, can connect to the admin. A test checks that it stays inside the left column.
 
 | Claude can | Claude can't |
 |---|---|
@@ -113,7 +113,7 @@ Every night the original files and an encrypted copy of the database go to a sec
 | **Large library** | With 124,147 made-up photos, a filtered page answered in 40 to 90 ms at the median. A first word search took 1 to 3 seconds |
 | **Speed of the live sites** | The largest picture or heading appeared in 0.26 to 0.34 s on the home page and 0.16 to 0.26 s on the photo site, three loads each from my Mac on a fast line |
 
-| Not done or not proven | |
+| Not done or not proven | Where it stands |
 |---|---|
 | **How often search finds the right picture** | No labeled test set, so no score |
 | **AI titles, ratings and album suggestions** | Not measured. I can correct them by hand |
