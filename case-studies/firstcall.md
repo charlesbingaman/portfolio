@@ -109,7 +109,7 @@ It also works out how many agents the trial needs: 81 in each group to notice a 
 | **Cause numbers** | A test checks that the table adds up to the 24% headline |
 | **All of these, run for this page** | 42 of 42 tests passed on my Mac, with no AI key |
 
-| Not done or not proven | |
+| Not done or not proven | Where it stands |
 |---|---|
 | **Real use** | No real agents, calls or customers. "Recorded calls" in the app are sample texts |
 | **Quality of the AI** | Not measured. The app has a screen for human reviewers to score the same calls, and it is empty |
