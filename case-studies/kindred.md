@@ -47,7 +47,7 @@ The demo has five short courses. Food Safety L1 is the one the walkthrough follo
 
 ## Shifts: what a credential opens
 
-In the demo data, Food Safety L1 is required by 14 shifts across all 6 invented charities. Ten of those need nothing else. The other four also need Safeguarding, which the demo volunteer Maya already holds, so passing one quiz really does open all 14 for her. A locked shift names the missing course and links straight to it. After the quiz, the app counts what has opened and offers the list. Once booked, each shift has a group chat for the people on it.
+In the demo data, Food Safety L1 is required by 14 shifts across all 6 invented charities. Ten of those need nothing else. The other four also need Safeguarding, which the demo volunteer Maya already holds, so passing one quiz really does open all 14 for Maya. A locked shift names the missing course and links straight to it. After the quiz, the app counts what has opened and offers the list. Once booked, each shift has a group chat for the people on it.
 
 <img src="img/kindred/phones.jpg" width="100%" alt="Three phone screens: a locked shift asking for Food Safety L1, the earned credential with 14 shifts unlocked for a volunteer who already holds Safeguarding, and a shift group chat.">
 
@@ -59,7 +59,7 @@ In the demo data, Food Safety L1 is required by 14 shifts across all 6 invented 
 
 ## Quiz: graded where you can't edit it
 
-A credential that the browser could award to itself would be worth nothing. The answer key therefore sits in a table the app's ordinary database role cannot read, and the server grades each attempt. Food Safety draws 8 questions from a bank of 30 and needs 7 right. Attempts are rate limited, very fast answers are refused, and a failed attempt has a waiting period before the next one. Booking checks the credential again, so a hidden button is not the only thing in the way. The demo accounts skip the waiting and can fill in the answers, so that a visitor can walk through quickly.
+A credential that the browser could award to itself would be worth nothing. The answer key therefore sits in a table the app's ordinary database role cannot read, and the server grades each attempt. The Food Safety quiz draws 8 questions from a bank of 30 and needs 7 right. Attempts are rate limited, very fast answers are refused, and a failed attempt has a waiting period before the next one. Booking checks the credential again, so a hidden button is not the only thing in the way. The demo accounts skip the waiting and can fill in the answers, so that a visitor can walk through quickly.
 
 <br>
 
@@ -99,7 +99,7 @@ Claude suggests shifts to a volunteer, drafts a shift from one sentence for a co
 | AI failures do not break a screen | Tests force each failure with a fake client. |
 | Personal data can be exported and erased | Covered by tests. |
 
-| Not done, simulated or unproven | |
+| Not done, simulated or unproven | Where it stands |
 |---|---|
 | Charities, volunteers and shifts | Invented. I have no results from real use. |
 | Course content | Written from public sources, not reviewed by an expert. |
