@@ -124,6 +124,7 @@ Every night the original files and an encrypted copy of the database go to a sec
 flowchart LR
   A[My admin] --> V[Next.js on Vercel]
   W[Visitors and clients] --> V
+  V -. read-only export .-> S[My personal site]
   V --> DB[(Postgres with pgvector)]
   V --> R[(Originals and web versions, Cloudflare R2)]
   V --> AI[OpenAI, Anthropic, Voyage]
