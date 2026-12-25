@@ -51,8 +51,8 @@ A small model reads each ordinary document and records what kind it is, the date
 
 ## The vault: what no model ever reads
 
-![Three locked entries named Financial document, Identity document and Personal writing, beside a panel that says the preview is locked](img/vero/vault.jpg)
-*A vaulted file shows a generic name and stays shut until a passkey check.*
+![The vault folder, listing three locked files as Financial document, Identity document and Personal writing](img/vero/vault.jpg)
+*The vault folder. Each file is listed under a generic name, and opening one takes a passkey check.*
 
 Asking an AI whether a file is sensitive would already send it the file. So the decision is made by fixed rules in my own code, from the file name, its folder and patterns in its text, such as the machine-readable lines of a passport or the layout of a tax form. A file that no reader can open goes to the vault too. A dull file locked away costs a worse search. A passport sent to a model cannot be called back.
 
