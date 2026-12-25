@@ -12,7 +12,7 @@ A private starting kit for hackathon teams. It gives them one web app with sign-
 - **Who does what:** every person has their own files. The shared core belongs to the organizer.
 - **When someone slips:** automatic checks refuse common mistakes, and a save that fails them online is undone.
 - **The AI bill:** $1 a day per site, unless a project setting raises it.
-- **How far it has gone:** one app has been made from it, [FirstCall](firstcall.md), by me alone. No team has used it, and the checks stop accidents, not a determined person.
+- **How far it has gone:** one app has been made from it, [FirstCall](firstcall.md), by me alone. I have no results from a team yet, and the checks stop accidents, not a determined person.
 
 <br>
 
@@ -55,17 +55,11 @@ A check runs on the laptop before a save leaves it. It runs again on GitHub, and
 
 The messages are written for someone new to code. These came from a trial on a throwaway copy:
 
-```text
-public/features/polls.js:117: writes raw HTML.
-  Use ui.render(el, html`...`) so user text is always escaped.
+> `public/features/polls.js:117`: writes raw HTML. Use ``ui.render(el, html`...`)`` so user text is always escaped.
 
-server/features/polls.js: looks like it contains an Anthropic API key.
-  Secrets never go in code: the Integrator adds them to the hosting settings.
+> `server/features/polls.js`: looks like it contains an Anthropic API key. Secrets never go in code: the Integrator adds them to the hosting settings.
 
-Nothing was saved: you changed files that aren't yours:
-  server/features/notes.js  (belongs to the Integrator (it’s part of
-  the shared core), not your role (Polls))
-```
+> Nothing was saved: you changed files that aren't yours: `server/features/notes.js` (belongs to the Integrator (it’s part of the shared core), not your role (Polls))
 
 *"Integrator" is the template's name for the organizer.*
 
@@ -93,13 +87,13 @@ When the money for the day is used up, or no key is set, the AI returns nothing 
 | **Setup scripts** against stand-ins for each outside service, including that no key is printed | 87 of 87 checks passed |
 | **The app with no AI key** | Started, took new accounts and showed the example pages |
 
-| Open or not proven | |
+| Open or not proven | Where it stands |
 |---|---|
 | **The file rule can be bypassed** | Someone who skips the save script can give themselves the organizer's role in the same change, and the check accepts it |
 | **A check can be skipped** | When saves arrive close together, one may go unchecked, and the next person can be blamed for its fault |
 | **Keys are not sealed off** | Anyone allowed to save to the repository could change the automation and read the keys it uses |
 | **Public or private** | A new project is private unless created public. On GitHub's free plan a private one gets no branch protection and no secret scanning |
-| **A real team** | None has used it |
+| **A real team** | No results from one yet |
 | **Setup from start to finish** | Run for this page against stand-ins only |
 | **The scheduled AI reviewer** | It has its own $5 daily limit and has never run on a real project |
 | **Screenshot check** | It exists, but is not part of the check on each save |
