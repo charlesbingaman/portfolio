@@ -1,85 +1,123 @@
-# What's the Move Boston: eight people, mostly beginners, one live app in 90 minutes
+# What's the Move Boston: decide what to do tonight
 
-**[Live](https://whatsthemoveboston.com)** · Code: private, read access on request · Role: Integrator on a team of 8
-(system design, contracts, guardrails, security, deploy) · Sep 23, 2026 · Plain JavaScript · Node · Postgres (Neon) ·
-Vercel · Claude API · Claude Code
+A web app for picking a night out in Boston. For this hackathon project I built the base app, group plans with voting, friends and invitations, and the demo that runs today.
 
-![What's the Move on desktop and phone](img/whatsthemove/app-hero-framed.jpg)
-*Spark on desktop and the public landing page on a phone (local demo copy, fictional accounts).*
+**Live:** [whatsthemoveboston.com](https://whatsthemoveboston.com) (a demo: no sign-up, and a reload starts it over) · Hackathon project · Plain JavaScript · Node · Vercel · Claude Code
+
+![A group plan called Friday night out, with three options and their votes, above a night model of central Boston](img/whatsthemove/hero.jpg)
+*The city is a 3D render. The screen is the real app with demo data. [Map data © OpenStreetMap contributors](https://www.openstreetmap.org/copyright).*
 
 ## TL;DR
-- **Live before the team arrived:** the site was on its own domain 26 minutes before the first teammate's commit, so
-  every save went straight to one shared URL, live in about 30 seconds.
-- **Beginners pushed to `main` without breaking each other:** one owner per file, enforced by a Claude Code hook and a
-  one-command save. 19 commits from 4 roles landed in the 90-minute window.
-- **Hardened into a public product afterwards:** landing page, hashed sessions and lockout, a strict content security
-  policy, and a $1-a-day AI budget that admitted exactly 7 of 40 parallel calls against a 7-call cap.
+- **The app:** collect a few options for the evening, let each person vote, and keep the friends you invite in one place.
+- **My part:** the base every screen plugs into, login and database at the time, group plans, friends, the landing page and a daily limit on AI cost.
+- **The hard part:** a public page that pays for every AI answer needs a ceiling that holds when many requests arrive at once.
+- **Today:** a demo. Accounts, shared votes and live AI ideas are switched off. [The last section](#proof-what-was-checked) says what else is not done.
 
-## The problem
-"What should we do tonight?" is a question every group chat answers badly. We had 90 minutes and eight people, most of
-whom had never shipped code. The risk wasn't the idea; it was eight people editing one codebase at once and ending with
-a demo that didn't run.
+<br>
 
-## Approach and key decisions
-- **Ship the plumbing first.** Before the event I built the shell, login, feature contract, shared database and
-  deploy, and pointed the domain at it. Teammates only ever added to a working, live product.
-- **One owner per file.** Each feature is one file that registers itself with the shell; `ownership.json` maps every
-  file to one role, so nobody edits the same file and rebases never collide.
-- **Claude Code as every teammate's pair.** The repo tells Claude who it's helping: find their role, edit only their
-  files, speak plain English, run the site for them. "Save" ran one script; nobody needed git.
-- **Everyone on `main`, contracts instead of meetings.** Review is too slow for 90 minutes, so guardrails ran on each
-  laptop, and the data shapes and API were written down once for everyone to build against.
+<img src="img/whatsthemove/page/1-tonight.webp" width="100%" alt="Tonight: a question that needs an answer">
 
-## What it does
-**Spark** turns a mood, budget and time into a deck of specific ideas (Claude when it's on, a curated catalog when not).
-**Group plans** share one link where everyone adds options and votes. **Network** adds friends and turns a saved idea
-into a plan. **Saved** and a six-question **Boston notebook** profile shape every suggestion.
+## Tonight: a question that needs an answer
 
-<table>
-<tr><td><img src="img/whatsthemove/app-spark.jpg" alt="Spark idea carousel"><br><sub>Spark: one request becomes a swipeable deck of ideas.</sub></td>
-<td><img src="img/whatsthemove/app-group-plan.jpg" alt="A group plan with votes"><br><sub>A group plan: options, live votes, one invite link.</sub></td></tr>
-<tr><td><img src="img/whatsthemove/app-network.jpg" alt="Friends and invites"><br><sub>Network: invites, friend requests and the friends list.</sub></td>
-<td><img src="img/whatsthemove/app-saved.jpg" alt="Saved ideas"><br><sub>Saved ideas as flyers, filterable by price and timing.</sub></td></tr>
-</table>
+"What should we do tonight?" tends to end with nobody deciding. The app turns it into a short list that can be voted on.
 
-## Three hard problems
-**1. Eight beginners pushing to one live site at once.** A Claude Code hook stops an edit to someone else's file before
-it happens, and the save script refuses to commit one anyway. Both explain the fix in plain English. A clean save
-commits only your files, rebases and pushes:
+Underneath is a small base that I built first and everything else plugs into:
 
-![The ownership guard and the one-command save](img/whatsthemove/save-guard.jpg)
+- **One file per screen.** Each screen registers itself with the base and gets its own area to draw in, so adding one does not mean editing the others.
+- **Shared tools.** One way to call the server, to draw an idea card and to show typed text safely.
+- **No build step.** Plain HTML, CSS and JavaScript, served as they are written.
 
-**2. The same code on a laptop and on serverless hosting.** Features work with plain objects and call `save()`. Locally
-that's a JSON file with zero setup; live, the server loads from Postgres per request and writes back only what changed.
-Each feature loads separately, so one broken file is skipped instead of taking the site down mid-event.
+<br>
 
-**3. A public AI demo that can't run up a bill.** Every Claude call reserves its worst-case cost in a single database
-update before it's made, then settles to the real cost. Past $1 a day, users get the built-in ideas with a friendly note.
+<img src="img/whatsthemove/page/2-plans.webp" width="100%" alt="Plans: add options and vote">
 
-## Architecture
+## Plans: add options and vote
+
+![Two phone screens: a plan with vote counts, and an invitation above the add a friend box](img/whatsthemove/phones.jpg)
+*The same screens on a phone. Left, a plan. Right, an invitation waiting for an answer.*
+
+A plan is a title, its members and a list of options, and each option holds the names of the people who voted for it. Tapping again takes your vote back. You can type an option or ask the app to suggest some. In the full version, opening an invite link added you to the plan and everyone read the same record from one database. In the demo the votes live in your own browser and the link reaches nobody else.
+
+<br>
+
+<img src="img/whatsthemove/page/3-friends.webp" width="100%" alt="Friends: invite people you know">
+
+## Friends: invite people you know
+
+![The friends screen: add a friend by email, one request waiting, one sent, and a list of four friends](img/whatsthemove/network.jpg)
+*Every person on this screen is invented.*
+
+You add someone by email, and they accept or decline. Any saved idea can then be sent to friends as an invitation, which they answer with "I'm in" or "Maybe not". In the demo these requests are simulated: nothing is sent.
+
+<br>
+
+<img src="img/whatsthemove/page/4-budget.webp" width="100%" alt="Budget: a public AI with a ceiling">
+
+## Budget: a public AI with a ceiling
+
+While the AI was on, anyone with an account could make it run, and every run cost money. I capped the whole site at $1 a day.
+
+Checking the total and then calling the model would not have held: requests arriving together would all see room left. So each request first set aside the most it could possibly cost, in a single database statement that checks and adds in one step. After the answer came back, the real cost replaced that figure. A call that timed out kept the full figure, because it might still be billed. If the database could not be reached, the model was not called. Once the day's money was set aside, people got built-in ideas and a note saying why.
+
+I re-ran it for this page with a stand-in for the model: 40 calls at once against a cap with room for 7, and 7 went through. That run used the local file version. The database statement the live site used was not re-run.
+
+<br>
+
+<img src="img/whatsthemove/page/5-demo.webp" width="100%" alt="Demo: what is switched off">
+
+## Demo: what is switched off
+
+The site is now a showcase, so it keeps no accounts and calls no paid AI. A stand-in written in JavaScript answers the same calls the server used to answer, and the server refuses every one of the old addresses.
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/whatsthemove/page/map-dark.svg"><img src="img/whatsthemove/page/map-light.svg" width="100%" alt="Vercel sends the files. The screens in the browser call a stand-in that answers from memory. The database and the Claude API are switched off."></picture></p>
+
+*Solid lines work today. Dashed lines lead to what was switched off.*
+
+| Works in the demo | Switched off or simulated |
+|---|---|
+| Adding options and voting, in your browser | Votes shared between people, and invite links |
+| Friends and invitations, with invented people | Real requests and invitations |
+| Suggested options from a short written list | Ideas written live by Claude |
+| Opening the app without signing up | Accounts, passwords and reset emails |
+
+<br>
+
+<img src="img/whatsthemove/page/6-proof.webp" width="100%" alt="Proof: what was checked">
+
+## Proof: what was checked
+
+| What | How it is checked |
+|---|---|
+| **The server answers no old request** | A test calls sign-up, log-in, plans, ideas and account deletion and expects a refusal with no cookie |
+| **Private files stay private** | The same test asks for the secrets file, the server code and the old data file and expects "not found" |
+| **The demo starts clean** | The test loads it in a simulated browser, changes things, reloads and expects the starting data again |
+| **All of the above** | 23 of 23 checks pass, run for this page |
+| **The spending cap held** | 40 calls at once against room for 7, on the local file version only |
+| **The browser loads only what it should** | The live site sends a content security policy that blocks outside scripts |
+
+| Not done or not proven | Where it stands |
+|---|---|
+| **Phone layout** | The row of tabs runs off the side of a narrow screen |
+| **The landing page** | It still promises dates, comments, RSVP and live votes, which the demo does not have and in part never had |
+| **Button text** | White on the coral to violet buttons is below the usual contrast minimum |
+| **Automatic checks** | Nothing runs the tests on its own when the code changes |
+
+### Architecture
 ```mermaid
 flowchart LR
-  T[8 laptops<br/>Claude Code + one role each] -->|save.sh: own files only,<br/>rebase, push| G[GitHub main]
-  G -->|auto-deploy, ~30 s| V[Vercel<br/>static site + one API function]
-  B[Browser: shell + feature files<br/>no build step] --> V
-  V --> DB[(Neon Postgres)]
-  V --> AI[Claude Haiku<br/>$1/day budget, fallback ideas]
+  B[Browser] --> CF[Cloudflare]
+  CF --> V[Vercel: static files]
+  B --> S[Screens] --> F[Stand-in, in memory]
 ```
+- **One stand-in instead of a rewrite.** The screens still ask the same questions; only the thing answering changed.
+- **Refuse, don't hide.** The old addresses answer "gone", so nothing can be signed up for by accident.
 
-## Quality and security
-scrypt passwords, sessions stored only as hashes, lockout after five failures, emailed reset links, same-origin
-JSON-only writes, a strict content security policy, and per-user plus site-wide AI limits. The event version had no
-CI; adding checks with automatic revert was the first thing the hackathon template improved.
+### How I built it
+I worked with Claude Code, an AI assistant that edits the code. The full version used scrypt password hashes, locked an account after five wrong tries and stored sessions only as hashes; that code is retired with the accounts. The code is private and available on request.
 
-## Results
-- **Live all evening:** on its custom domain at 19:02, first teammate commit at 19:28, 35 commits that day.
-- **Six features, four roles, about 3,600 lines** of plain JavaScript, CSS and HTML with 27 API routes.
-- **The seed of my [hackathon template](hackathon-template.md),** whose first run was [FirstCall](firstcall.md).
-
-## Credits
-A team of eight, credited by role: Integrator (me), Spark, Saved, Profile, Group screens, Group server, Network, and
-Design & demo. Spark's catalog, the Boston notebook and the Saved list are teammates' work; the system, accounts,
-landing page and AI budget are mine.
+- **I decided** that AI spend gets a hard daily ceiling.
+- **I checked** that the ceiling holds when requests arrive together.
+- **I removed** accounts, database and AI calls to turn the site into a demo.
 
 ---
-Screens come from a local copy of the app with fictional demo accounts.
+Screens show the real app, run on my own machine with invented people and plans. The demo banner is hidden and the invite field shows the live address. © 2026 Charles Bingaman.
