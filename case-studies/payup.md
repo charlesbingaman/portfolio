@@ -1,110 +1,158 @@
-# PayUp: shared expenses that get split right, in any currency
+# PayUp: shared bills, split to the cent
 
-**[Live](https://yopayup.com)** · Role: founder, product, design and engineering (solo, AI-assisted) · Aug–Sep 2026 ·
-TypeScript · Next.js · Postgres · Claude API · Cloudflare · Vercel
+PayUp keeps track of who owes whom for people who live, travel or eat together. You type a sentence, check the draft, and the bill is split.
+I did the product, the design and the engineering.
 
-![PayUp on desktop and phone](img/payup/app-hero-framed.jpg)
-*A household circle on desktop and the overview on the installable mobile app (demo data, fictional people).*
+**Live:** [yopayup.com](https://yopayup.com) (web app, installs on a phone) · Role: product, design and engineering (solo, built with Claude Code) ·
+TypeScript · Next.js · Postgres · Claude API · Model Context Protocol
+
+![PayUp on a desktop and a phone, in front of a bill divided into four blocks of color](img/payup/hero.jpg)
+*The wall behind the app is the first bill in its list: $53.74 of groceries, as wide as each person's share. Real app, invented people and amounts.*
 
 ## TL;DR
-- **Customer problem:** shared households split money across currencies, receipts and unequal contributions, and apps built
-  for a weekend trip break down.
-- **Workflow and agents:** one typed sentence or a receipt photo becomes a correctly split expense (162 currencies, 5
-  languages), and an AI assistant such as Claude can run the household's admin through **17 MCP tools** behind PayUp's own
-  OAuth server: 7 read tools and 10 that file or edit. It can read and file, never settle.
-- **Why the agents must be safe:** an AI that writes to a ledger can invent a person or an amount, or run up a bill. So every
-  AI field is re-validated, spend is capped before the call, and no tool exists that finishes anything (settle, mark done,
-  confirm). A test asserts those tools are absent.
-- **Built like a product, not a demo:** 377 commits and 85 merged pull requests in 25 active days, 60 test files gated in CI.
+- **What it does:** one place for a household's or a trip's bills, with five ways to split them, plus chores, recurring payments and a shopping list. It knows 162 currencies and speaks five languages.
+- **The hard part:** money that adds up. Leftover cents and mixed currencies both have wrong answers that look right.
+- **Where AI stops:** one model turns words or a receipt into a draft. Your own assistant can file bills through 17 tools. Neither can mark a debt as paid.
+- **What AI may cost:** $1 a person and $25 for the whole platform per 30 days, set aside before each call is made.
+- **Where it stands:** live. Currencies without cents are not split exactly yet, and [the last table](#proof-what-is-tested-and-what-is-not) lists what is unproven.
 
-## The problem
-Splitting apps handle a weekend trip but strain under a shared household: rent in one currency, a holiday in another,
-receipts with tax and tip, and one person quietly covering more than their share.
+<br>
 
-## The agents at work
-- **Entry agent.** "Paid $63.24 for groceries at Whole Foods, split with the flat" fills in amount, category, place and
-  group. A receipt photo or PDF becomes line items each person claims. The model may answer "not sure" instead of guessing,
-  and the output is schema-checked and re-validated, so a hallucinated person or amount is never written.
-- **Assistant over MCP.** Claude connects through PayUp's own OAuth server (dynamic client registration, PKCE, rotating
-  refresh tokens, audience binding). Every tool checks circle membership, including the fan-out across all circles, which
-  is the easiest place to leak by accident. `list_upcoming` merges payments and chores onto one timeline so the assistant
-  does not have to reconcile two lists. Invites it creates stay pending until a person accepts.
-- **Containment before the call.** The file's real type is checked from its bytes, daily per-user limits apply, and
-  per-user and platform-wide monthly spend ceilings are charged at worst case before the call, then reconciled.
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/payup/page/1-bill-dark.svg"><img src="img/payup/page/1-bill-light.svg" width="100%" alt="Bill: $53.74, paid by one person and not divided yet"></picture>
 
-## Approach and key decisions
-- **Record the money, never move it.** PayUp keeps the ledger; people settle wherever they already pay each other. No
-  payment licensing, no custody risk, faster to ship.
-- **Balances are computed on read, never stored,** so the ledger can't drift.
-- **Each expense freezes its own exchange rate;** conversion is display-only and netting never crosses currencies.
-- **AI fills in, humans decide.** The model may answer "not sure" rather than guess, every field is re-validated, and
-  anything final (like settling a debt) stays a human action.
-- **Cost containment before the AI call, not after:** spend is charged at worst case up front, then reconciled.
+## Bill: one amount that everyone has to agree on
 
-## What it does
-- **Natural-language and receipt entry:** "Paid $63.24 for groceries at Whole Foods, split with the flat" fills in
-  amount, category, place and group; a receipt photo or PDF becomes line items each person claims.
-- **Five split methods** (equal, exact, percent, shares, by item), plus **Smart Settle**, which nets a tangle of IOUs
-  down to the fewest payments.
-- **162 currencies and 5 languages,** each amount kept in the currency it was paid in; emails in the recipient's language.
-- **Households, not just trips:** chores, recurring payments, a shared shopping list, and gentle nudges when one person
-  is fronting most of a category.
-- **Works with Claude:** a built-in connector lets an AI assistant read balances and file expenses or chores.
+Maya pays $53.74 for groceries. Four people live in the flat, she had guests, and by the weekend nobody remembers who owes what.
 
-![Add expense from a sentence](img/payup/app-add-expense-from-text.jpg)
-*One sentence in, a filled form out: amount, group, category and description, ready to check.*
+This page follows that bill. In each heading, orange is Maya's block. **Filled** means owed, **empty** means paid back, and **dashed** means waiting for a person.
 
-![Receipt split by item](img/payup/app-receipt-split-by-item.jpg)
-*A receipt split by item: each line goes to whoever claimed it, with tax spread proportionally.*
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/payup/page/map-dark.svg"><img src="img/payup/page/map-light.svg" width="640" alt="Map: a draft becomes a bill, bills become balances, balances get settled. A model writes drafts, your assistant files bills and reads balances, and only people save drafts and settle"></picture></p>
 
-![Circle overview](img/payup/app-circle-overview.jpg)
-*A household circle: who owes whom, expenses, chores and the shopping list in one place.*
+*The four blocks are PayUp. Orange is what only a person does, thin lines are machines, and the dotted line is the money, which never passes through PayUp.*
 
-![Mobile shopping list](img/payup/app-mobile-shopping-list.jpg)
-*The shared shopping list on a phone, sorted into aisles automatically.*
+![Three phone screens: a flat's balance and bills, a shopping list, and chores that take turns](img/payup/phones.jpg)
+*The same flat on a phone. The shopping list sorts itself by aisle, and chores move to the next person.*
 
-## Three hard problems
-**1. Money that is right in every currency.** An audit found four display bugs that summed or dropped amounts across
-currencies. The fix was a rule, not a patch: frozen per-expense rates, display-only conversion, no cross-currency
-netting, and missing rates shown as missing rather than guessed. Currency rounding rules ship with the app so server and
-browser always agree. Each bug is pinned by a regression test.
+<br>
 
-![Multi-currency activity](img/payup/app-multi-currency-activity.jpg)
-*Activity across circles, every amount kept in the currency it was paid in.*
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/payup/page/2-entry-dark.svg"><img src="img/payup/page/2-entry-light.svg" width="100%" alt="Entry: the $53.74 as a dashed draft, waiting for a person to save it"></picture>
 
-**2. Putting a paid AI call behind a public form.** Each request passes layered containment: the file's real type is
-checked from its bytes, daily per-user limits apply, and per-user and platform-wide monthly spend ceilings are charged
-before the call. Structured output plus re-validation means a hallucinated person or amount is never written.
+## Entry: a sentence becomes a draft
 
-**3. Letting an AI assistant operate the app safely.** PayUp is its own OAuth authorization server exposing 17 Model
-Context Protocol tools, each gated on group membership. When tokens were issued but calls never arrived, the cause was
-an edge bot rule silently blocking one user agent before it reached the app; a narrowly scoped firewall exception fixed it.
+![A typed sentence fills in the form, the shares appear, and the saved bill shows four amounts](img/payup/entry.webp)
+*Three shares for Maya, two, two and one. The app is real. The model's answer is a stand-in I wrote for the demo.*
 
-![Smart Settle](img/payup/app-smart-settle.jpg)
-*Settling a trip: Smart Settle has already netted the debts, separately for each currency.*
+- **The model fills in a form.** Claude Haiku answers with fixed fields and is told never to guess an amount. People come back as IDs, and an ID from outside the group is dropped.
+- **It can still be wrong.** A misread amount can land in the draft. That is why it is a draft, and why a person saves it.
+- **Receipts work too,** as a photo or PDF. The file's first bytes decide what it is, not its name.
 
-## Architecture
+**Paying for the call.** A limit that checks the total, makes the call and then adds the cost has a hole: requests that arrive together all see the same total, and all pass. PayUp takes the worst-case price out of the budget before the call, in one database statement, and corrects it afterwards. If the call fails, the estimate stays. The count may be too high, never too low.
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/payup/page/3-split-dark.svg"><img src="img/payup/page/3-split-light.svg" width="100%" alt="Split: $53.74 in shares of 3, 2, 2 and 1, which is $20.15, $13.44, $13.43 and $6.72"></picture>
+
+## Split: where the last cent goes
+
+Split $53.74 between 13 people and each owes $4.1338. An early version gave twelve people $4.13 and the last one $4.18. The total was right and the split wasn't fair. Now the leftover cents go out one at a time: five people pay $4.14, eight pay $4.13.
+
+![A dinner bill: on the left each dish is assigned to a person, on the right what each of the four owes](img/payup/receipt.jpg)
+*Tap who had what. Tax and tip follow what each person ate, so Theo's sea bass carries more of both than Jonas's salad.*
+
+**Editing was harder than splitting.** Two failures, both now covered by tests:
+
+- **A bill that would have shrunk.** Early itemized bills stored their total but not the tax and tip inside it. The edit form added up the lines and came out $7.28 short, so saving would have erased that from what people owed. The form now puts the difference back as tax. That changes nobody's share, because tax and tip are divided by the same rule.
+- **A 3 to 2 split that reopened as equal.** Only the amounts were stored, not the weights. PayUp now works the weights out from the amounts, and saving an untouched bill changes nothing.
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/payup/page/4-currency-dark.svg"><img src="img/payup/page/4-currency-light.svg" width="100%" alt="Currency: bills of $53.74, €74.50 and £38.00 stand apart and are never added together"></picture>
+
+## Currency: never add dollars to euros
+
+![A trip to Lisbon in dark mode, with bills in euros and one in pounds, and the balance in dollars](img/payup/currency.jpg)
+*Each bill stays in the currency it was paid in. Only the balance at the top is converted, for the person looking.*
+
+Several screens once got this wrong. One added up different currencies as if they were the same, another silently left some out. Each number looked plausible.
+
+Now debts are kept per currency, and conversion happens only for display, in one place. Without an exchange rate, an amount is listed as not converted. It is never counted one to one.
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/payup/page/5-settle-dark.svg"><img src="img/payup/page/5-settle-light.svg" width="100%" alt="Settle: two shares are paid back and empty, $6.72 is still owed"></picture>
+
+## Settle: fewer payments, and someone who says it arrived
+
+Smart Settle adds up what each person owes and is owed, then matches the largest debt with the largest credit until nothing is left. One payment can replace several debts.
+
+![Two payments with their reasons: €73.23 to Ines and £9.50 to Priya](img/payup/settle.jpg)
+*Maya makes one payment in euros and one in pounds. Each says why it is that amount.*
+
+- **Fewer, not always the fewest.** In some groups a cleverer match would save one more payment. I kept the method that is easy to explain.
+- **Pounds don't cancel euros.** That can cost an extra payment, but nobody's debt depends on today's exchange rate.
+- **The person who is owed has the last word.** By default "I paid" stays pending and moves no balance until they confirm it.
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/payup/page/6-claude-dark.svg"><img src="img/payup/page/6-claude-light.svg" width="100%" alt="Claude: the bill is filed, and three paybacks are dashed because only a person can confirm them"></picture>
+
+## Claude: it can file a bill, not settle one
+
+PayUp has a connector, so you can ask Claude what you owe the flat or tell it to add the electricity bill. It uses the Model Context Protocol (MCP), with PayUp's own sign-in.
+
+| Claude can | Claude can't |
+|---|---|
+| Read circles, balances, bills, chores and what is due (7 tools) | Settle a debt or confirm a payment |
+| Add a bill, a circle, chores and recurring payments, and invite people (10 tools) | Mark a chore as done |
+| Act only in circles you belong to | Add anyone directly: an invitation waits until the person accepts |
+
+Nobody can switch the right-hand column on: those tools don't exist, and a test fails if one appears. A runaway assistant also meets limits, such as 40 bills a day and no bill above 500 in its own currency.
+
+**The connection that went silent.** Claude signed in, and then no call ever arrived. PayUp's logs were empty because a Cloudflare rule against AI crawlers also blocked Claude acting for a real user. The fix was one narrow exception. PayUp now also logs accepted requests, so silence means that nothing arrived.
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/payup/page/7-proof-dark.svg"><img src="img/payup/page/7-proof-light.svg" width="100%" alt="Proof: $0.00 owed, closed with PayUp's mark"></picture>
+
+## Proof: what is tested and what is not
+
+| What | How it is held |
+|---|---|
+| **Shares add up to the bill** | Tests on every split method, including the 13-person bill |
+| **Balances agree** | Calculated in TypeScript and in SQL, and a test compares the two on a real Postgres |
+| **Currencies stay apart** | Tests for display and for Smart Settle, including a currency without a rate |
+| **Claude's tools** | A test lists all 17 by name and checks that none can settle, confirm or complete |
+| **Five languages** | 2,153 texts in each, and a check that fails if one is missing |
+| **All unit tests, run for this page** | 781 of 783 passed on my Mac. One of the other two needs a newer Node version, where it passes. The other needs the hosted database's driver |
+
+| Not done or not proven | |
+|---|---|
+| **Currencies without cents** | Shares are rounded to hundredths, so 1,000 yen between three people shows 333 three times and one yen is missing |
+| **A real expense filed by Claude on the live app** | Covered by tests only |
+| **Many users at once** | No load test yet |
+| **Live updates** | A change by someone else appears when the page reloads |
+
+### Architecture
 ```mermaid
 flowchart LR
-  U[Browser / PWA] --> CF[Cloudflare edge + WAF]
-  AI[Claude via MCP] --> CF
-  CF --> V[Next.js on Vercel<br/>server actions, OAuth server, MCP, cron]
-  V --> DB[(Neon Postgres)]
-  V --> R2[(Cloudflare R2<br/>receipts, files)]
-  V --> LLM[Anthropic Claude<br/>receipt + text parsing]
-  V --> M[Resend<br/>localized email]
-  V --> FX[FX rate APIs]
+  P[Browser or installed web app] --> CF[Cloudflare]
+  A[Claude, over MCP] --> CF
+  CF --> N[Next.js on Vercel]
+  N --> S[Split, balances, Smart Settle]
+  S --> DB[(Postgres on Neon)]
+  N --> R[(Private receipt storage, R2)]
+  N --> H[Claude Haiku: drafts only]
+  N --> F[Exchange rates, two sources]
+  N --> M[Email, in the reader's language]
 ```
-One codebase serves a desktop dashboard and an installable, thumb-first mobile PWA.
+- **Balances are never stored.** They are worked out from bills and confirmed payments each time. That costs a query, and there is no saved total that can go stale.
 
-## Quality and security
-Sign-in by passkey, magic link, or password with TOTP. Cloudflare WAF and rate limits at the edge, membership checks on
-every group action, AI spend ceilings, 60 test files and Playwright visual regression in CI.
+### How I built it
+I made the product and design decisions and worked with Claude Code on the code. Type checks, unit tests and a production build run on every pull request that touches code.
 
-## Results
-- 377 commits on `main`, 85 merged pull requests, about 73k lines of TypeScript over 25 active days.
-
-![Ask Claude](img/payup/feature-ask-claude.png)
+- **I decided** that nothing automatic may finish a money matter. The drafts, the confirmations and Claude's tools all follow from that.
+- **I checked** by clicking through the running app. Scripted clicks once passed on a list where every real click failed.
+- **I removed** sounds after building them. They were there to finish a list, and nobody needed them.
 
 ---
-Code available on request.
+Screens show the real app with invented people, places and amounts, running on my own machine. The entry film uses a stand-in for the model's answer. The code is private and available on request. © 2026 Charles Bingaman. All rights reserved.
