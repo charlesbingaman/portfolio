@@ -5,7 +5,7 @@ FirstCall is a training app for a phone company's call agents. They practice har
 **Live:** [firstcall-psi.vercel.app](https://firstcall-psi.vercel.app) (demo with invented data, one click, no sign-up) · Role: product, design and engineering (solo, built with Claude Code) · JavaScript · Node · Postgres · Claude API
 
 ![A phone bill with $186 of roaming charges, next to the practice call where the customer agrees to pay $50](img/firstcall/hero.jpg)
-*The bill and the call about it. The app is real. Maria, the phone company and her bill are invented, and her replies here are scripted, not AI.*
+*The bill and a practice call about it, in the real app. Maria and the phone company are invented, her replies here are scripted rather than AI, and [PIN] and [DOB] mark details the app blacked out.*
 
 ## TL;DR
 - **The problem:** a caller gets passed from one agent to another. At the invented phone company, that happens on 24% of calls.
@@ -127,7 +127,7 @@ It also works out how many agents the trial needs: 81 in each group to notice a 
 
 ### Architecture
 ```mermaid
-flowchart LR
+flowchart TD
   B[Browser] --> S[Node server]
   S --> R[Black out personal details]
   R --> C[Claude API]
@@ -143,7 +143,7 @@ I built it with Claude Code on my [hackathon template](hackathon-template.md), w
 
 - **What the AI may judge in practice:** tone and wording, never whether the problem was solved.
 - **What I label:** invented data, assumptions and simulated results say so on screen.
-- **What checks a change:** tests, safety rules and a scan for secrets run on every push, and a push that fails them is undone automatically.
+- **What checks a change:** tests, safety rules and a scan for secrets check what is pushed, and a change that fails them is undone automatically.
 
 ---
 The phone company, its numbers, its customers and its agents are invented. Screens show the real app, run on my own machine without paid AI. The bill is drawn. The code is private and available on request. © 2026 Charles Bingaman. All rights reserved.
