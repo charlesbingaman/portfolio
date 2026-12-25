@@ -115,9 +115,8 @@ One booking, from tap to result:
 flowchart TB
     A["Tap Book"] --> B["Signed in, allowed, credential held"]
     B --> C["Write the booking"]
-    C --> D{"Spot left?"}
-    D -->|yes| E["Take it and confirm"]
-    D -->|no| F["Undo the booking"]
+    C --> D["Take a spot<br>if one is left"]
+    D --> E["Confirm, or<br>undo it all"]
 ```
 
 **How I built it.** I used Claude Code and worked from a written spec and a rules file covering security, the AI fallback and the design system. The rules ask for row rules in the database, a fallback for every AI feature and a demo that can be reset to its starting data. Before a step counted as done, the checks had to pass and the walkthrough had to work in a browser.
