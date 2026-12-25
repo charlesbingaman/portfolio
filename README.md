@@ -6,43 +6,53 @@ I design and build software with AI in it, and I set the limits that decide what
 <tr>
 <td width="50%" valign="top">
 <a href="case-studies/payup.md"><img src="img/covers/payup.jpg" width="100%" alt="A paper receipt with a handwritten tip, next to a phone showing what each friend owes"></a>
+</td>
+<td width="50%" valign="middle">
 <h3><a href="case-studies/payup.md">PayUp</a></h3>
 <p><b>Splits the bill, tip included.</b> A receipt photo becomes a split, dish by dish, with the tax and the handwritten tip shared fairly. AI fills in the form. Only people can say that a debt is paid.</p>
 <p><a href="case-studies/payup.md">Case study</a> · <a href="https://yopayup.com">Live</a></p>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="case-studies/clickstop.md"><img src="img/covers/clickstop.jpg" width="100%" alt="Clickstop's shooting screen above a machined aluminum lens ring"></a>
 <h3><a href="case-studies/clickstop.md">Clickstop</a></h3>
 <p><b>The whole photo studio on one Mac.</b> A Mac app that runs the camera, shows the shoot to the client and checks each photo for mistakes. Everything happens on the Mac, with no account and no server.</p>
 <p><a href="case-studies/clickstop.md">Case study</a> · <a href="https://github.com/charlesbingaman/clickstop">Code</a></p>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="case-studies/firstcall.md"><img src="img/covers/firstcall.jpg" width="100%" alt="A practice call scored 86, above a blue call-center headset"></a>
 <h3><a href="case-studies/firstcall.md">FirstCall</a></h3>
 <p><b>Practice for hard customer calls.</b> Call-center agents practice on a customer played by AI, then see how they did. A demo with an invented phone company and invented numbers.</p>
 <p><a href="case-studies/firstcall.md">Case study</a> · <a href="https://firstcall-psi.vercel.app">Live demo</a></p>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="case-studies/vero.md"><img src="img/covers/vero.jpg" width="100%" alt="The app's daily page above an open file drawer with paper tabs"></a>
 <h3><a href="case-studies/vero.md">Vero</a></h3>
 <p><b>A private archive my AI agents can read.</b> It files my documents and lets Claude answer questions from them. Files it recognizes as passports or tax forms never reach an AI model.</p>
 <p><a href="case-studies/vero.md">Case study</a> · <a href="https://myown.life">Live, private</a></p>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="case-studies/kindred.md"><img src="img/covers/kindred.jpg" width="100%" alt="A screen saying Food Safety earned, above an enamel medal"></a>
 <h3><a href="case-studies/kindred.md">Kindred</a></h3>
 <p><b>Train once, volunteer at several charities.</b> A hackathon project. One short course counts at every charity that asks for it, and the server grades the quiz before any shift opens. The charities are invented.</p>
 <p><a href="case-studies/kindred.md">Case study</a> · <a href="https://kindred-seven-gold.vercel.app">Live demo</a></p>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
-<a href="case-studies/photo-site.md"><img src="img/covers/photo-site.jpg" width="100%" alt="My career list above a light table with landscape prints and a loupe"></a>
-<h3><a href="case-studies/photo-site.md">My sites</a></h3>
-<p><b>Two websites, one photo library.</b> My personal site and my photography site, run from one place. A photo can say where it was taken, so I set how much of that each page may show.</p>
-<p><a href="case-studies/photo-site.md">Case study</a> · <a href="https://charlesbingaman.com">Live</a></p>
+<a href="case-studies/photo-site.md"><img src="img/covers/photo-site.jpg" width="100%" alt="A photo library grouped by day, above a light table with landscape prints and a loupe"></a>
+<h3><a href="case-studies/photo-site.md">Photo library</a></h3>
+<p><b>Finds, maps and delivers my photos.</b> The working library behind my photography. I can search it in plain words, publish galleries and give clients their own page. Each place a photo appears has its own rule about showing where it was taken.</p>
+<p><a href="case-studies/photo-site.md">Case study</a> · <a href="https://charlesbingaman.com/photography">Live</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="case-studies/personal-site.md"><img src="img/covers/personal-site.jpg" width="100%" alt="My career list above a landscape of cut paper with pins joined by a red thread"></a>
+<h3><a href="case-studies/personal-site.md">Personal site</a></h3>
+<p><b>Who I am, in one scroll.</b> My own website, with a first screen you can paint on and one half each for work and life. It still works with the motion switched off, and nothing is published without me.</p>
+<p><a href="case-studies/personal-site.md">Case study</a> · <a href="https://charlesbingaman.com">Live</a></p>
 </td>
 </tr>
 <tr>
