@@ -1,84 +1,129 @@
-# Hackathon template: from two questions to a live, secure app a whole team can build on
+# Hackathon template: one app, a part for each person
 
-**Private** · Role: designer and builder (solo, AI-assisted) · Sept–Oct 2026 · Plain JavaScript · Postgres (Neon, PGlite) ·
-Vercel · GitHub Actions · Claude Code · 1Password CLI
+A private starting kit for hackathon teams. It gives them one web app with sign-in, a database and capped AI, gives each person a part to build, and checks changes before they go live. I designed and built it with Claude Code.
 
-![Two questions in Claude Code, and FirstCall, the first app built with the template](img/hackathon-template/hero.jpg)
-*The two questions, and FirstCall, the first app built on the template. The terminal summarizes the real run.*
+**Live:** no public link (private starting kit) · Role: design and engineering (solo, built with Claude Code) · JavaScript · Postgres · Claude API · Vercel · GitHub Actions
+
+![A dark app screen with a poll, above six machined blocks labelled Sign-in, Database, AI with a cap, Polls, Notes and Your part](img/hackathon-template/hero.jpg)
+*The blocks are a 3D render. The screen above them is the real app, run from a clean copy, with demo data.*
 
 ## TL;DR
-- **One command turns an idea and a team list into a live app:** repo, database, hosting, keys, roles and task sheets,
-  with a security and design baseline in place from the first commit.
-- **Built so 6–8 beginners can push to the same live site without breaking it:** file ownership enforced three ways,
-  30 automated security tests, and failing pushes reverted automatically.
-- **First full run: [FirstCall](firstcall.md),** a 9-feature AI training platform built in one day and live from the
-  first hour.
+- **What a team gets:** a working web app before anyone writes a line: accounts, saved data, two example pages and an AI connection with a spending limit.
+- **Who does what:** every person has their own files. The shared core belongs to the organizer.
+- **When someone slips:** automatic checks refuse common mistakes, and a save that fails them online is undone.
+- **The AI bill:** $1 a day per site, unless a project setting raises it.
+- **How far it has gone:** one app has been made from it, [FirstCall](firstcall.md), by me alone. No team has used it, and the checks stop accidents, not a determined person.
 
-## The problem
-I join hackathons with a new team every time, often people who have never shipped code. The first hours usually go to
-setup (accounts, repos, a database, deploys), then the last hour goes to a broken demo because someone overwrote someone
-else's work. The ideas were good; the plumbing and the coordination were what failed. I wanted every event to start from
-a product that's already live, safe and good-looking, so the team spends its time on the idea.
+<br>
 
-## Approach and key decisions
-- **Learned from a real event first.** At [What's the Move Boston](https://whatsthemoveboston.com) (8 people, 90 minutes)
-  I used a rough version: one owner per file and a one-command save. The template turns those lessons into a system.
-- **Claude Code as every teammate's pair.** Each project ships instructions telling Claude how to work with a beginner:
-  plain English, small steps, only edit files you own, run the site for them. Nobody needs to know git.
-- **Everyone on `main`, no pull requests.** Review is too slow for a 90-minute event, so the safety net is automated:
-  checks before every save, re-checks in CI, automatic revert of anything red.
-- **No framework, no build step.** Plain JavaScript modules mean nothing to install or configure; an embedded Postgres
-  runs locally, and the same code runs on Neon in production.
-- **Deploys only through CI.** The host isn't connected to the repo directly, so nothing reaches the live site without
-  passing the checks.
-- **Nobody handles secrets.** Keys live in 1Password and are passed straight from the vault to the providers by the
-  provisioning scripts; teammates never see or paste one.
+<img src="img/hackathon-template/page/1-start.webp" width="100%" alt="Start: two questions and a plan">
 
-## How it works
+## Start: two questions and a plan
+
+In Claude Code, the AI coding assistant, the organizer types `/hackathon`. That loads a written procedure that Claude follows. It asks what we are building and who is on the team, then shows a one-page plan to approve. After that it writes the first pages and a task sheet for each person, and runs scripts that create the code repository, the database and the hosting.
+
+Some work comes first and stays by hand. The accounts on GitHub, Vercel and Neon have to exist, with the Vercel and Neon access keys stored in 1Password. The organizer also pastes in the AI key for each new project.
+
+![The starting app on a laptop screen and on a phone, both showing three demo notes](img/hackathon-template/app.jpg)
+*The app before anyone has built anything. A new account already has demo notes, so no page starts empty.*
+
+<br>
+
+<img src="img/hackathon-template/page/2-parts.webp" width="100%" alt="Parts: each person has their own files">
+
+## Parts: each person has their own files
+
+Several people writing one app tend to overwrite each other. Here a single list says which files each role may change. It is read in three places:
+
+- **Before an edit.** Claude is stopped from changing someone else's file and says whose it is.
+- **Before a save.** The save script refuses to send it.
+- **After a save.** A check on GitHub compares the files with the sender's account.
+
+Pages are put together from fixed layouts, so work by different people still looks like one product. The checks reject a feature that brings its own colors, font sizes, headings or inline styles.
+
+<br>
+
+<img src="img/hackathon-template/page/3-checks.webp" width="100%" alt="Checks: twice before the live site">
+
+## Checks: twice before the live site
+
+A check runs on the laptop before a save leaves it. It runs again on GitHub, and only a pass is sent to the live site.
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/hackathon-template/page/map-dark.svg"><img src="img/hackathon-template/page/map-light.svg" width="640" alt="How a save reaches the live site: each person's own files, a first check on the laptop, a second check on GitHub, then the live site on Vercel, which uses a Neon database and Claude. A failed save is undone and goes back to its author"></picture></p>
+
+*The dotted line is the way back: a save that fails on GitHub is undone, and its author gets a note saying why.*
+
+The messages are written for someone new to code. These came from a trial on a throwaway copy:
+
+```text
+public/features/polls.js:117: writes raw HTML.
+  Use ui.render(el, html`...`) so user text is always escaped.
+
+server/features/polls.js: looks like it contains an Anthropic API key.
+  Secrets never go in code: the Integrator adds them to the hosting settings.
+
+Nothing was saved: you changed files that aren't yours:
+  server/features/notes.js  (belongs to the Integrator (it’s part of
+  the shared core), not your role (Polls))
+```
+
+*"Integrator" is the template's name for the organizer.*
+
+The undo has happened for real once. In FirstCall, a save failed a statistics test, was reversed automatically and never reached the live site.
+
+<br>
+
+<img src="img/hackathon-template/page/4-ai-cap.webp" width="100%" alt="AI cap: a dollar a day">
+
+## AI cap: a dollar a day unless raised
+
+A public demo with AI in it can be clicked by anyone. So before a request goes to Claude, its highest possible cost is set aside in one database step. Requests that arrive at the same moment cannot all slip under the limit.
+
+When the money for the day is used up, or no key is set, the AI returns nothing and the page shows a backup answer instead. Each feature has to write that backup itself; nothing forces it to.
+
+<br>
+
+<img src="img/hackathon-template/page/5-proof.webp" width="100%" alt="Proof: what was run and what is open">
+
+## Proof: what I ran, and what is still open
+
+| What was run on a clean copy | Result |
+|---|---|
+| **Security tests** for sign-in, data access and the AI limit, with a stand-in for the AI | 36 of 36 passed |
+| **Setup scripts** against stand-ins for each outside service, including that no key is printed | 87 of 87 checks passed |
+| **The app with no AI key** | Started, took new accounts and showed the example pages |
+
+| Open or not proven | |
+|---|---|
+| **The file rule can be bypassed** | Someone who skips the save script can give themselves the organizer's role in the same change, and the check accepts it |
+| **A check can be skipped** | When saves arrive close together, one may go unchecked, and the next person can be blamed for its fault |
+| **Keys are not sealed off** | Anyone allowed to save to the repository could change the automation and read the keys it uses |
+| **Public or private** | A new project is private unless created public. On GitHub's free plan a private one gets no branch protection and no secret scanning |
+| **A real team** | None has used it |
+| **Setup from start to finish** | Run for this page against stand-ins only |
+| **The scheduled AI reviewer** | It has its own $5 daily limit and has never run on a real project |
+| **Screenshot check** | It exists, but is not part of the check on each save |
+
+### Architecture
 ```mermaid
 flowchart LR
-  Q["/hackathon<br/>2 questions"] --> P[One-page plan<br/>features, roles, theme]
-  P -->|one approval| S[Scaffold<br/>features, task sheets, brand]
-  S --> V[Provision<br/>GitHub, Neon, Vercel, keys, domain]
-  V --> T[Team joins<br/>one paste into Claude Code]
-  T --> B[Build in parallel<br/>save → checks → CI → live]
-  B --> W["/wrap<br/>hand-off + case-study draft"]
+  L[Laptop: own files, first check] --> G[GitHub: shared code, second check]
+  G -->|pass| V[Vercel: live site]
+  G -->|fail| U[Save undone, note to author]
+  V --> DB[(Postgres on Neon)]
+  V --> B[Daily AI budget] --> C[Claude API]
+  K[Keys in 1Password] -.used during setup.-> G
+  K -.-> V
 ```
-- **Plan:** from the two answers Claude drafts the name, a 60-second demo story, 4–7 features, a role per person
-  (matched to what they said they're good at) and a brand theme. It's the only approval step.
-- **Scaffold:** every feature works end to end on the first run, with empty, loading and error states; each role gets a
-  one-page task sheet.
-- **Provision:** an idempotent script creates the repo in a standing GitHub org, the database, hosting, environment keys
-  and an optional custom domain, then verifies the live site's security headers.
-- **During the event:** `/team` adds or swaps people; a status script shows who's saved what.
+- **Each person sees only what they may.** The limit is written into every database query, and a forbidden item looks the same as a missing one.
+- **The host is not connected to the code.** The live site is updated by the automation after the checks, not by every change that arrives.
 
-## Three hard problems
-**1. Letting beginners push to the same live site safely.** File ownership is enforced three times: by a Claude Code
-hook before an edit happens, by the save script, and by CI using the pusher's GitHub login. Every rule explains itself in
-plain English, so a beginner (or their Claude) can fix it without asking anyone:
+### How I built it
+I worked with Claude Code on the code.
 
-![A beginner's first save, caught with plain-English fixes](img/hackathon-template/ci-feedback.png)
-
-**2. Consistent design without a designer reviewing every screen.** Pages are assembled from a locked set of templates
-(page, workspace, section, card, charts) and tokens for color, type, spacing and motion. CI rejects raw colors, font
-sizes, hand-built headings, inline styles and media tags in feature code, so eight people produce one product.
-
-**3. A public AI demo that can't run up a bill.** Every AI call returns schema-checked output with a scripted fallback,
-so features work with no key at all. A site-wide budget reserves each call's worst-case cost before it's made and caps
-spending at $1 a day; when it's used up, the fallbacks take over and the demo keeps working.
-
-## Quality and security
-Hashed session tokens in `__Host-` cookies, scrypt passwords with breached-password checks, lockout and rate limits,
-same-origin JSON-only writes, schema validation that drops unknown fields, data access scoped in SQL, strict CSP with
-Trusted Types, an audit log and an admin console with feature and AI kill switches. 30 security and smoke tests run on
-every push, plus a screenshot check of every page on desktop and mobile, light and dark.
-
-## Results
-- **FirstCall:** 9 features in one day, every commit deployed by CI; live security check 16 of 16 and live AI checks
-  16 of 16.
-- **Each run improves the template:** after FirstCall it gained automatic demo data, saved progress for multi-step
-  flows, the screenshot check, the AI budget, and a `/wrap` step that drafts a case study like this one from real
-  evidence.
+- **I decided** that everyone works on one shared copy with no approval step between people, so nobody waits for a reviewer.
+- **I kept it small.** Plain JavaScript with no build step, and a database that runs inside the app on a laptop.
+- **I gave up** real separation between teammates. The rules are there to catch mistakes among people who trust each other.
 
 ---
-The template is private. A walkthrough or read access is available on request.
+Screens show the real app, run on my own machine with demo data. The blocks are a render. The code is private and available on request. © 2026 Charles Bingaman. All rights reserved.
