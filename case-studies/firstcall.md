@@ -1,81 +1,149 @@
-# FirstCall: from "train the agents" to a business case for resolving calls the first time
+# FirstCall: solving a customer's problem in one call
 
-**Live:** [firstcall-psi.vercel.app](https://firstcall-psi.vercel.app) · one-click demo, no sign-up, with a 60-second guided tour · Code available on request.
+FirstCall is a training app for a phone company's call agents. They practice hard calls on a customer played by AI, and managers see what fewer hand-offs could be worth. I designed and built it alone.
 
-![Landing: live proof points and a one-click demo](img/firstcall/landing.png)
+**Live:** [firstcall-psi.vercel.app](https://firstcall-psi.vercel.app) (demo with invented data, one click, no sign-up) · Role: product, design and engineering (solo, built with Claude Code) · JavaScript · Node · Postgres · Claude API
 
-## The chain in short
-- **Customer problem:** a (fictional) operator transfers 24% of 11.8M calls a year, and "train the agents" was the brief.
-- **Workflow:** diagnose why calls transfer, size each fix in dollars, prove it with a matched-control pilot, and deliver
-  the training part through practice.
-- **The agent at the center:** an AI customer that agents practice against by text or voice, with a live copilot and a
-  debrief after each call. It delivers the training that fixes the 43% of avoidable transfers training can fix.
-- **Why it has to be strong:** a weak AI customer teaches the wrong habits, a loose debrief gives unreliable coaching, and
-  call transcripts contain customer PII. The pilot is only worth running if the customers sound real, the scoring can be
-  trusted and no PII leaks.
-- **How it was made reliable:** PII redaction before anything is stored or sent to the model, schema-validated output with a
-  deterministic fallback for every AI feature, a hard daily cost cap, and a blind coach-vs-AI scoring design (kappa per skill).
-  No coach scores exist yet, so agreement is not reported.
-- **Outcome:** a live one-click demo built in one day. The pilot readout is simulated.
+![A phone bill with $186 of roaming charges, next to the practice call where the customer agrees to pay $50](img/firstcall/hero.jpg)
+*The bill and the call about it. The app is real. Maria, the phone company and her bill are invented, and her replies here are scripted, not AI.*
 
-## The problem
-The client is a fictional operator selling mobile, home fiber, TV, devices and insurance. Its contact center takes 11.8M calls a year, transfers 24% of them and resolves 66% on first contact. The brief said "train the agents". The diagnosis says that's only part of the answer.
+## TL;DR
+- **The problem:** a caller gets passed from one agent to another. At the invented phone company, that happens on 24% of calls.
+- **The practice:** an agent takes the call with the account and buttons they would have at work, then gets a score.
+- **The case for change:** a model, meaning a calculation from invented inputs, says training alone could fix 43% of the avoidable hand-offs. The rest need new rules, tools and call routing.
+- **The safeguards:** card numbers, PINs and similar details are blacked out before anything is saved. Names, account numbers and ZIP codes are not.
+- **Where it stands:** a live demo. Nothing yet shows that it changes real calls. [The last section](#proof-what-is-tested-and-what-is-not) says what else is not proven.
 
-## What I did
-**1. Diagnosed why calls get transferred.** I coded every transfer by root cause (knowledge, authority, system access, policy routing, or a genuine specialist need) and mapped call type × root cause into one matrix that reconciles to the 24% headline. The finding that changes the plan: **training alone fixes only 43% of avoidable transfers**. The rest are authority limits, routing rules, tools agents can't reach, and calls that should go to a specialist from the start.
+<br>
 
-![Diagnose: annual transfers by call type and root cause](img/firstcall/diagnose.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/1-call-dark.svg"><img src="img/firstcall/page/1-call-light.svg" width="100%" alt="Call: Maria calls about a $186 bill"></picture>
 
-**2. Matched each root cause to the right lever, and sized it in dollars.** I used four levers: *Enable* (training), *Empower* (authority and policy), *Equip* (frontline tools) and *Route* (intent routing). Each lever card shows the transfers it removes, FCR and tNPS points, value per year, cost, time to impact and an owner. A policy what-if shows the trade-off, not just the upside. Raising credit authority from $75 to $100 removes 143K transfers for +$3.0M net. Above $150, credit leakage outweighs the savings.
+## Call: the bill that starts it
 
-![Policy what-if: credit authority vs leakage](img/firstcall/whatif.png)
+Maria has come back from her sister's wedding in Mexico to $186 of roaming charges. Her plan doesn't include roaming and nobody told her. She isn't asking to leave. She wants it to be fair.
 
-**3. Built a business case that answers "based on what?".** It's a value driver tree on an assumptions registry. Every number is typed as client data, benchmark or assumption, with its source. Only figures I checked are called benchmarks (SQM Group's FCR research). Everything is editable, with Conservative, Base and Stretch presets and saved scenarios. The case produces NPV and payback, a waterfall from today's cost of transfers, a tornado, and a computed break-even: *the case holds unless delivered impact falls below 8% of plan.*
+One customer like her carries this whole page. She is one of the practice calls in the app, and everything about her is made up. So is Northwind Telecom, the phone company she is calling. A workshop for a large telecommunications company was behind this project.
 
-![Business case: value driver tree on sourced, editable assumptions](img/firstcall/case.png)
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/map-dark.svg"><img src="img/firstcall/page/map-light.svg" width="720" alt="Six steps: an agent takes Maria's practice call, her card and PIN are blacked out, Claude plays Maria, the app scores the call, the words stay with the agent, teammates see only the score"></picture></p>
 
-**4. Designed how to prove it.** Matched control teams are picked by baseline FCR. A power calculation accounts for clustering of calls within agents: 81 agents per arm to detect +3 pts FCR. A difference-in-differences readout produces a confidence interval and a go/no-go gate. The readout in the demo is **simulated** from the teams' baselines and labeled as such everywhere. The program also has a 90-day roadmap with gates, change management (supervisors become a bookable coach pool, FCR incentives, works council consultation, an AI trust policy) and a risk register with owners.
+*One practice call. Step 3 uses Claude only while the day's AI budget lasts. After that, scripted replies take over.*
 
-![Program: matched-control pilot, simulated readout with a confidence interval](img/firstcall/program.png)
+<br>
 
-**5. Gave each stakeholder their own product.** A "View as" switcher (agent, coach, ops leader, executive) changes the first screen and the navigation. It's a view preference, never a permission. The executive sees KPIs against target and the value at stake. Their one-pager is written by AI from the live model. The server checks every number it contains against the data, falls back to a template when AI is off, and prints to a single PDF page.
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/2-transfer-dark.svg"><img src="img/firstcall/page/2-transfer-light.svg" width="100%" alt="Transfer: the agent passes Maria on"></picture>
 
-![Steering-committee one-pager, one page, every number traced to the model](img/firstcall/brief.png)
+## Transfer: why callers get passed on
 
-**6. Built the AI system that delivers it.** Agents practice against an AI customer, by text or by voice. The agent's speech is transcribed in the browser, and the customer talks back with a voice that tracks her mood and stops when the agent interrupts. The workspace is a real agent desktop with authority limits, alongside a live copilot, AI debriefs, adaptive learning plans and org-wide learning from recorded calls.
+In Northwind's numbers, only 66% of calls are solved the first time. Hand-offs have five causes. The agent doesn't know the fix, isn't allowed to apply it, can't reach the tool, or follows a rule that forces the hand-off. Only the fifth, a case that really needs a specialist, is a good reason.
 
-![Practice call: AI customer, agent desktop and copilot](img/firstcall/practice.png)
+![A table of transferred calls by type of call and by cause](img/firstcall/diagnose.jpg)
+*Read across a row to see why one kind of call gets passed on. The shares behind these numbers are invented inputs. No real calls were analyzed.*
 
-## Making the AI trustworthy
-- **Measured, not assumed.** Coaches score sample calls blind, without seeing the AI's scores. Agreement is reported as weighted Cohen's kappa per skill. No human scores are invented: the panel stays empty until real reviews exist.
-- **Safe by construction.** Card numbers (Luhn-checked), SSNs, phone numbers, emails, PINs, dates of birth and addresses are redacted before anything is stored or sent to the model. That covers uploaded calls, practice lines, voice transcripts and call notes. Model output is schema-validated JSON with length limits, and every AI feature has a deterministic fallback.
-- **Costed and capped.** Every model call reserves its worst-case cost against a $1/day ceiling before it runs, then logs feature, model, tokens, cost, latency and whether a fallback was used, never content. High-volume roleplay turns use a fast, cheap model. The panel shows cost per agent per month, p50/p95 latency per feature and the fallback rate.
+In Maria's story, agents used to send her to the billing department. The fix was to add Travel Pass, a daily roaming add-on, back to the start of her trip, and they weren't allowed to.
 
-![AI quality: calibration, cost and latency](img/firstcall/ai-quality.png)
+That is why the answer isn't only training. Training can teach a fix, but it can't give an agent permission or a tool. So the app sizes four changes separately: training, more authority with fewer forced hand-offs, more tools on the agent's screen, and better routing of the calls that do need a specialist.
 
-## Hard problems
-**Keeping one source of truth.** The diagnostics, business case, exec home, one-pager and landing page all call one pure function over one registry. When an assumption changes, every screen agrees. A smoke test checks that the matrix reconciles to the headline and that the page and the model match.
+<br>
 
-**Honesty as a feature.** Fictional data is badged "Illustrative", simulated results are badged "Simulated", and benchmarks link to their source. In a consulting review, the credibility of the numbers matters more than the numbers themselves.
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/3-money-dark.svg"><img src="img/firstcall/page/3-money-light.svg" width="100%" alt="Money: passing Maria on costs money"></picture>
 
-**A demo a reviewer can open in ten seconds.** One click creates a private guest account with seeded data (calls, a finished and an in-progress practice call, a coaching booking). Guests get a 2-hour session and lower per-person AI limits. The whole site can spend at most $1 of AI a day, and guests only get a slice of that $1; once it's used, features fall back calmly. Guest accounts are cleaned up lazily after 24 hours, without servers or timers.
+## Money: what a hand-off costs, and what a fix is worth
 
-## Architecture
+A hand-off costs a second agent's minutes, sometimes a repeat call, and sometimes the customer. The app turns that into money. Every input is marked as company data (invented here), my assumption, or a published benchmark. The four benchmarks match [SQM Group's research on solving calls the first time](https://www.sqmgroup.com/pdf/FCRWhitepaperPart2.pdf).
+
+With the middle set of assumptions, the model says the changes are worth $25.7M a year, or $56.4M over three years after their cost. With the cautious set, $16.7M over three years. These are modeled results, not savings anyone has made.
+
+![A chart of how much each input moves the three-year value](img/firstcall/case.jpg)
+*Each bar moves one input by 20%. In this model the case holds unless the changes deliver less than 8% of what was planned, which says as much about the assumptions as about the changes.*
+
+More authority isn't free. A higher limit on bill credits means fewer hand-offs and more money given away.
+
+![A slider for the credit limit set to $200, with the net value below zero](img/firstcall/whatif.jpg)
+*In the model, the net value is highest at a $150 limit and turns negative at $200.*
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/4-practice-dark.svg"><img src="img/firstcall/page/4-practice-light.svg" width="100%" alt="Practice: agents practice with an AI Maria"></picture>
+
+## Practice: the call before it is real
+
+![An agent apologizes, checks who is calling, backdates the roaming add-on and ends the call with a score](img/firstcall/call.webp)
+*Watch the charges drop to $50 once the add-on is backdated. Replies, suggestions and score here come from scripts and simple rules, so that no paid AI was used.*
+
+The agent types or speaks. With voice, the browser turns speech into text, and its maker may process the audio. The screen has the account and the bill, and buttons with real limits: nothing changes until identity is checked, and credits above the limit are blocked.
+
+<table><tr>
+<td width="50%"><img src="img/firstcall/copilot.jpg" width="100%" alt="A suggested next step with wording the agent can use"></td>
+<td width="50%"><img src="img/firstcall/debrief.jpg" width="100%" alt="A score of 86 with six skills"></td>
+</tr><tr>
+<td><sub><b>Help during the call.</b> The assistant suggests one next step, inside the same limits as the agent.</sub></td>
+<td><sub><b>A score after it.</b> Solved on the first call, with six skills rated.</sub></td>
+</tr></table>
+
+With AI on, Claude plays the customer, suggests steps, rates how the agent listened and took charge, and writes what to say instead. In a practice call, whether the problem was solved is never the AI's opinion. The code reads it from what the agent actually did.
+
+Three things make it safe to leave a demo like this open:
+
+- **A spending cap.** AI costs for the whole site stop at $1 a day. The highest possible price of a call is set aside before it runs, so many requests at once cannot slip past.
+- **A plan for no AI.** When the budget is used up, every AI feature has a scripted or rule-based stand-in.
+- **Separate guests.** Each visitor gets a private demo account, and what a guest writes is hidden from everyone else.
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/5-test-dark.svg"><img src="img/firstcall/page/5-test-light.svg" width="100%" alt="Test: try it on some teams first"></picture>
+
+## Test: how I would find out if it works
+
+A score in practice proves nothing about real calls. So the app lays out a trial: two teams get the training, two similar teams don't yet, and only the difference between how the two groups change is counted. Anything that would have happened anyway, such as a quiet season, cancels out.
+
+It also works out how many agents the trial needs: 81 in each group to notice a gain of three points in calls solved first time. SQM's research says only 5% of call centers improve that figure by 5% or more in a year, so a promised jump deserves to be tested before every site gets it.
+
+![Charts comparing trained and untrained teams week by week, marked Simulated](img/firstcall/program.jpg)
+*No trial has run. This readout is simulated to show how the result would be read, and the app labels it that way.*
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/6-proof-dark.svg"><img src="img/firstcall/page/6-proof-light.svg" width="100%" alt="Proof: solved, Maria pays $50 and not $186"></picture>
+
+## Proof: what is tested and what is not
+
+| What | How it is checked |
+|---|---|
+| **Maria's call** | An automated test plays it: check identity, backdate the add-on, end the call. It must count as solved |
+| **Typed and spoken calls** | The same test plays both and requires the same score |
+| **Blacked-out details** | Tests send card numbers, PINs, phone numbers, emails and more, and check none is stored |
+| **Spending cap** | Tests fire requests at the same time and check the total stays under the limit |
+| **Guests** | A test checks that a guest cannot show anything to other users |
+| **Cause numbers** | A test checks that the table adds up to the 24% headline |
+| **All of these, run for this page** | 42 of 42 tests passed on my Mac, with no AI key |
+
+| Not done or not proven | |
+|---|---|
+| **Real use** | No real agents, calls or customers. "Recorded calls" in the app are sample texts |
+| **Quality of the AI** | Not measured. The app has a screen for human reviewers to score the same calls, and it is empty |
+| **Personal details** | Names, account numbers and the city and ZIP code after a street are not blacked out |
+| **Private scores** | The app's own trust policy calls practice scores private. They aren't yet: signed-in users can read them |
+| **Money and trial** | Every amount is modeled from assumptions and invented data. The trial is simulated |
+
+### Architecture
 ```mermaid
 flowchart LR
-  B[Browser: locked design system, persona-aware pages, tour] -->|JSON, same-origin| API[Node core: auth, guest mode, validation, rate limits, PII redaction, audit]
-  API --> F[Features: practice, calls, coach, coaching, progress, org, strategy]
-  F --> M[Strategy model: assumptions registry, computeCase, diagnostics, pilot statistics]
-  F --> AI[Claude: schema-validated JSON, number checks, usage log, fallbacks]
-  F --> DB[(Postgres: private / shared / public collections)]
+  B[Browser] --> S[Node server]
+  S --> R[Black out personal details]
+  R --> C[Claude API]
+  R --> D[(Postgres)]
+  S --> M[One model for every money figure]
 ```
+- **No framework and no build step.** The browser gets plain JavaScript, and the charts are drawn by the app's own code.
+- **One model, several screens.** The business case and the one-page summary for managers call the same function, so changing an assumption changes both.
+- **Data rules live in the database query.** A request for someone else's private record looks the same as one for a record that does not exist.
 
-## Stack
-Plain JavaScript (Node 22) with no framework, no build step and no chart libraries · Postgres (Neon live, embedded PGlite locally) · Claude API · Web Speech API · Vercel serverless · GitHub Actions CI (ownership, design and security checks, 37 smoke tests, auto-revert).
+### How I built it
+I built it with Claude Code on my [hackathon template](hackathon-template.md), which supplied sign-in, the security basics and the design system.
 
-## Timeline
-- **Oct 10, morning:** FirstCall built on a hardened hackathon template: practice engine, AI customer, copilot, debriefs, learning loop, org learning.
-- **Oct 10, afternoon:** the business-solution layer. Root-cause diagnostics and the policy what-if, the sourced business case, pilot design, the executive layer, AI quality, voice practice, and the public one-click demo with a guided tour. Each piece shipped behind CI and was verified on the live site.
+- **What the AI may judge in practice:** tone and wording, never whether the problem was solved.
+- **What I label:** invented data, assumptions and simulated results say so on screen.
+- **What checks a change:** tests, safety rules and a scan for secrets run on every push, and a push that fails them is undone automatically.
 
 ---
-The operator is fictional and all data is illustrative. The pilot readout is simulated. Code available on request.
+The phone company, its numbers, its customers and its agents are invented. Screens show the real app, run on my own machine without paid AI. The bill is drawn. The code is private and available on request. © 2026 Charles Bingaman. All rights reserved.
