@@ -124,12 +124,12 @@ Every night the original files and an encrypted copy of the database go to a sec
 flowchart LR
   A[My admin] --> V[Next.js on Vercel]
   W[Visitors and clients] --> V
+  V -. read-only export .-> S[My personal site]
   V --> DB[(Postgres with pgvector)]
   V --> R[(Originals and web versions, Cloudflare R2)]
   V --> AI[OpenAI, Anthropic, Voyage]
   R --> B[(Second cloud, nightly)]
   DB --> B
-  V -. read-only export .-> S[My personal site]
 ```
 - **Originals are never public.** Uploads go straight to private storage, and the server makes separate web versions.
 - **My personal site only reads.** It is [its own project](personal-site.md) and gets one export from here.
