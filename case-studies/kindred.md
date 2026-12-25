@@ -1,136 +1,127 @@
-# Kindred: volunteer once, qualify everywhere
+# Kindred: train once, volunteer at several charities
 
-**Live demo** · Role: hackathon project, team of four; I did the product, design and build (AI-assisted, with Claude Code) · Oct 2026 · Next.js 15 · React 19 · TypeScript ·
-Postgres (Neon) with row-level security · Vercel · Claude Haiku 5.5 · Claude Code
+Kindred is a volunteering marketplace where one training course counts at several charities. Volunteers book shifts with one profile, and charities see who is qualified. I built it with Claude Code as a hackathon project.
 
-![Kindred: Maya's shift marketplace on desktop, and the credential that unlocks 14 shifts on her phone](img/kindred/hero.jpg)
-*Maya's marketplace, and the moment one 12-minute training unlocks 14 shifts at 6 charities. Live site, demo data.*
+**Live:** [kindred-seven-gold.vercel.app](https://kindred-seven-gold.vercel.app) (demo; its sample shifts have dates that run out) · Role: design and engineering · Next.js · Postgres · Claude API
+
+<img src="img/kindred/hero.jpg" width="100%" alt="The Kindred screen after a quiz: Food Safety L1 earned, 14 shifts at 6 charities unlocked for a volunteer who already holds Safeguarding. Below it, a medal reading Food Safety.">
+
+*The screen is the real app showing invented data. The medal is a 3D render. This volunteer already holds the Safeguarding credential, which 4 of the 14 shifts also require.*
 
 ## TL;DR
-- **A two-sided volunteering marketplace built around one insight:** people don't drop out of volunteering for lack
-  of motivation, they drop out because joining each charity feels like applying for a job.
-- **Shared training credentials replace per-charity onboarding.** One 12-minute course, graded on the server, unlocks
-  14 shifts at 6 charities; booking is one tap and lands you in the shift's group chat.
-- **Built in two days, live from day one:** 37 commits, 9 merged pull requests, 208 automated tests, row-level
-  security on every table, and AI that can't break the demo or the budget.
 
-[Live demo](https://kindred-seven-gold.vercel.app) (click "Try as Maya", no sign-up)
+- **The idea:** a volunteer takes a short course once, and every charity that requires it accepts the result.
+- **Who it serves:** volunteers who want a shift this week, and coordinators who need to know who may take it.
+- **The hard part:** a shared credential is only useful if nobody can fake it or book past it.
+- **Kept honest:** quizzes are graded on the server, a test has two people race for the last spot, and the AI can be switched off.
+- **Limits:** the charities are invented, and no food safety expert has reviewed the course.
 
-## The problem
-Joining an established charity looks a lot like a hiring process: an application, checks, an induction and the
-charity's own training, then a wait. A volunteer who wants to help at a food bank, a shelter kitchen and a hospice
-goes through that three times, and much of it is the same content. Food safety basics are food safety basics.
+<br>
 
-The result is lost supply on both sides. Willing people give up before their first shift, and charities can't staff
-their peaks even though qualified volunteers exist nearby. The duplicated training is the waste worth attacking.
+<img src="img/kindred/page/1-problem.webp" width="100%" alt="Problem">
 
-## Approach and key decisions
-- **Make the credential the product.** Instead of another listings site, the unit of value is a portable, verified
-  training credential that every participating charity accepts. The marketplace, booking and chat exist to make that
-  credential pay off immediately: "Unlocked 14 shifts at 6 charities."
-- **Design the demo before the features.** I wrote the 60-second story first (Maya earns Food Safety L1, books in one
-  tap, lands in the group chat, the charity sees it live) and seeded the data to make it true: exactly 14 shifts at 6
-  charities need that credential, and a test fails if the seed ever drifts.
-- **Prototype in Lovable, build in code.** The first prototype set the look and the flows. The product itself was
-  rebuilt in Claude Code so I controlled the database, the security model and the AI layer, then the prototype's
-  design language was carried back over as a token-based design system.
-- **Charities are customers too.** A dashboard with fill rate, hours delivered and a live bookings feed, plus a
-  four-step "post a shift" wizard that AI can fill from one sentence, gives the supply side a reason to join.
-- **One step at a time, end to end.** Thirteen spec steps, each merged only after lint, types, tests, a production
-  build and a browser run of the demo path, then logged in a status file a teammate could pick up from.
+## Problem: every charity trains you again
 
-## How it works
-```mermaid
-flowchart LR
-  subgraph Volunteer
-    E[Explore<br/>For you picks] --> L[Locked shift<br/>needs Food Safety L1]
-    L --> T[12-min training<br/>lessons + quiz]
-    T --> G[Server re-grade<br/>credential issued]
-    G --> U[14 shifts unlocked<br/>at 6 charities]
-    U --> B[Book in one tap<br/>atomic spot claim]
-    B --> C[Shift group chat]
-  end
-  subgraph Charity
-    D[Dashboard<br/>live fill rate] --> W[Post a shift<br/>AI draft from a sentence]
-    W --> P[Publish]
-    D --> A[Mark attendance<br/>endorse]
-  end
-  P --> E
-  B -. live update .-> D
-  A -. hours + endorsements .-> V[Volunteer CV]
-```
-- **Marketplace:** photo-led shift cards with "You're qualified" or "Needs: Food Safety L1", filters held in the URL,
-  live spots, and a banner that names the training that unlocks the most shifts for you.
-- **For you:** three matched shifts with a one-line reason each ("Matches your Saturday mornings + Food Safety L1
-  credential"), from Claude or a deterministic scorer of the same shape.
-- **Trainings:** five short modules accepted by all six charities, resumable mid-course, ending in a credential with a
-  printable certificate and a verification ID.
-- **Volunteer CV:** hours given, charities helped, a credential wallet and endorsements from charities whose shifts
-  you actually attended.
-- **Charity side:** KPIs, a 14-day bookings chart, applicants with their credentials, attendance marking and
-  endorsements. **Admin:** kill switch per feature, AI spend against the daily cap, roles and an audit log.
+Joining an established charity can feel like applying for a job. There is a form, a check, an induction and a course, and the next charity asks for much of it again. Food safety basics do not change between a food bank and a shelter kitchen. Kindred starts from the idea that the course result should travel with the volunteer. A charity posts a shift and says which credentials it needs. The volunteer sees at once which shifts they can book and which course would open the others.
 
-| | |
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="img/kindred/page/map-dark.svg">
+<img src="img/kindred/page/map-light.svg" width="640" alt="System map: volunteers and charities use the Kindred website, which grades quizzes and counts spots. A database records who holds what. Claude only suggests, and email sends reminders.">
+</picture>
+<br>
+<em>Solid lines are always in use. Dotted lines run only when AI or email is switched on.</em>
+</p>
+
+<br>
+
+<img src="img/kindred/page/2-course.webp" width="100%" alt="Course">
+
+## Course: one result, several charities
+
+The demo has five short courses. Food Safety L1 is the one the walkthrough follows, and its lessons cite the FDA Food Code, the CDC and FoodSafety.gov. No food safety expert has signed it off, so I would not use it to train real kitchen volunteers yet. Passing gives the volunteer a credential with a version, a score and an expiry date. When it gets close to expiring, a five question refresher leads with the topics they missed before. For skills that need watching in person, a coordinator can mark a credential as practiced. Anyone with the link can then check the name and the credential on a public page.
+
+<br>
+
+<img src="img/kindred/page/3-shifts.webp" width="100%" alt="Shifts">
+
+## Shifts: what a credential opens
+
+In the demo data, Food Safety L1 is required by 14 shifts across all 6 invented charities. Ten of those need nothing else. The other four also need Safeguarding, which the demo volunteer Maya already holds, so passing one quiz really does open all 14 for her. A locked shift names the missing course and links straight to it. After the quiz, the app counts what has opened and offers the list. Once booked, each shift has a group chat for the people on it.
+
+<img src="img/kindred/phones.jpg" width="100%" alt="Three phone screens: a locked shift asking for Food Safety L1, the earned credential with 14 shifts unlocked for a volunteer who already holds Safeguarding, and a shift group chat.">
+
+<sub><b>Locked, earned, joined.</b> The three screens a new volunteer passes through. The count of 14 includes 4 shifts that also need Safeguarding, which this volunteer already holds. Names and messages are invented.</sub>
+
+<br>
+
+<img src="img/kindred/page/4-quiz.webp" width="100%" alt="Quiz">
+
+## Quiz: graded where you can't edit it
+
+A credential that the browser could award to itself would be worth nothing. The answer key therefore sits in a table the app's ordinary database role cannot read, and the server grades each attempt. Food Safety draws 8 questions from a bank of 30 and needs 7 right. Attempts are rate limited, very fast answers are refused, and a failed attempt has a waiting period before the next one. Booking checks the credential again, so a hidden button is not the only thing in the way. The demo accounts skip the waiting and can fill in the answers, so that a visitor can walk through quickly.
+
+<br>
+
+<img src="img/kindred/page/5-booking.webp" width="100%" alt="Booking">
+
+## Booking: the last spot goes to one person
+
+Two people can tap the last spot at the same moment. Each booking first writes its own row, then takes a spot only if one is left, and is undone if none is. A test sends two volunteers after one spot and checks that exactly one gets it. Another sends five taps from the same person and checks that only one spot is used. A cancellation promotes the first qualified person on the waitlist in the same transaction. On the charity's side, the roster shows who has booked, which credentials they hold and which are about to expire.
+
+<img src="img/kindred/roster.jpg" width="100%" alt="The charity's volunteer roster, with one credential marked as expiring before a booked shift.">
+
+<sub><b>The coordinator's view.</b> A credential that runs out before a booked shift is listed first. Everyone shown is invented.</sub>
+
+<br>
+
+<img src="img/kindred/page/6-ai.webp" width="100%" alt="AI">
+
+## AI: useful, capped and optional
+
+Claude suggests shifts to a volunteer, drafts a shift from one sentence for a coordinator and answers questions inside a lesson. All three go through one function. It sets aside the worst case cost before the call, against a cap of one dollar a day, and settles the real cost afterwards. If AI is switched off, over budget, slow or returns something invalid, a written fallback of the same shape appears. Emails, phone numbers, card numbers and addresses are removed from the text first. Names are not removed. The tests run against a fake client, so they check the guard rails and not the quality of the writing.
+
+<img src="img/kindred/draft.jpg" width="100%" alt="The new shift form. The AI button reports that AI is resting for today, and the title field holds a fallback draft.">
+
+<sub><b>The fallback, on screen.</b> With no AI available, the form still gets a draft and says that AI is resting.</sub>
+
+<br>
+
+<img src="img/kindred/page/7-proof.webp" width="100%" alt="Proof">
+
+## Proof: what is tested and what is not
+
+| Claim | How it was checked |
 |---|---|
-| ![A locked shift: complete Food Safety L1 to unlock this and 13 more](img/kindred/shift-locked.jpg) | ![Food Safety L1 earned: unlocked 14 shifts at 6 charities](img/kindred/credential-earned.jpg) |
-| *The locked shift names the 12-minute fix and what else it unlocks.* | *The quiz is re-graded on the server before anything unlocks.* |
-| ![Shift group chat with pinned logistics and members' credentials](img/kindred/shift-chat.jpg) | ![Charity dashboard: fill rate, volunteers, hours and 14-day bookings](img/kindred/charity-dashboard.jpg) |
-| *Booking drops Maya into the shift chat; teammates' credentials sit beside it.* | *Maya's booking reaches City Food Bank's dashboard live; the fill rate ticks up.* |
+| 453 tests in 34 files pass | Run for this page on the current code, against a local Postgres. Types and lint were clean too. |
+| One winner for the last spot | A test books it for two users at once. |
+| New tables and server actions are not left unguarded | A test fails if a table is not on the security list or an action skips the shared checks. |
+| AI failures do not break a screen | Tests force each failure with a fake client. |
+| Personal data can be exported and erased | Covered by tests. |
 
-## Four hard problems
-**1. A credential has to mean something.** If the client can claim a pass, the whole idea is worthless. The answer key
-lives in a database column the app's role can never read; the server re-grades every submission (4 of 5 to pass),
-issues the credential idempotently and writes an audit row. Quiz attempts are rate limited so answers can't be
-guessed by brute force, and "Demo mode" fills the correct answers on the server, only for demo accounts.
+| Not done, simulated or unproven | |
+|---|---|
+| Charities, volunteers and shifts | Invented. I have no results from real use. |
+| Course content | Written from public sources, not reviewed by an expert. |
+| Demo accounts | Skip quiz waiting times and can fill in answers. |
+| Database row rules | Reads of user data go through them. Booking, cancelling and grading use the owner connection and check access in code. |
+| Redaction before AI | Leaves names in. |
+| Terms and privacy pages | Not reviewed by a lawyer. |
+| Load | Not load tested. |
 
-**2. The last spot, tapped by two people at once.** Booking claims a row first (so double taps collapse into one),
-then decrements `spots_left` with a conditional update that only succeeds while spots remain, and rolls back if it
-doesn't. A test races two users for the last spot (exactly one wins) and fires five concurrent taps from one user.
-Cancelling gives the spot back, and the chat seat with it.
+One booking, from tap to result:
 
-**3. AI that can't break the demo or the bill.** Both AI features (matching and shift drafting) run through one
-function. Before each call it reserves the worst-case cost against a $1/day budget with a single conditional update;
-volunteers can use 80% of the cap, so the last 20% is always there for a live demo. Afterwards the reservation is
-reconciled to the real cost. User text is redacted and kept out of the instructions, output is re-validated
-(unknown shift IDs dropped, gaps filled from the deterministic ranking), and every failure path (no key, switch off,
-budget spent, timeout, invalid output) returns a scripted answer of the same shape. With no API key at all, every
-screen still works.
+```mermaid
+flowchart TB
+    A["Tap Book"] --> B["Signed in, allowed, credential held"]
+    B --> C["Write the booking"]
+    C --> D{"Spot left?"}
+    D -->|yes| E["Take it and confirm"]
+    D -->|no| F["Undo the booking"]
+```
 
-![AI shift draft: one sentence becomes a title, description, spots, hours and required credentials](img/kindred/ai-draft.jpg)
-
-**4. A shared demo world that strangers can't wreck.** Anyone can click "Try as Maya", so the demo has to survive the
-public. "Reset demo" undoes every demo-account change in one transaction (credentials, bookings, messages, posted
-shifts, attendance marks) and re-runs the seed, in about 0.2 seconds; a test checks the result equals a freshly
-built database. Demo accounts get their own sign-in rate limit, quiz limits per account and IP (so someone elsewhere
-can't lock the room out), and are protected from role changes in the admin console.
-
-## Quality and security
-- **Row-level security on every table**, each assigned one access model (private, shared with members, public read,
-  admin, system). Every user-scoped query runs as a restricted role with the user's ID set, so Postgres enforces
-  access, not application code. Forbidden and missing look identical.
-- **A security test that fails on omission:** it enumerates every table and function, and fails if a new table has no
-  declared access model, a privileged function has no caller check, or a server action skips the wrapper that
-  validates input, checks the session, applies the kill switch and rate limits.
-- Own authentication (bcrypt, breached-password check, hashed sessions rotated at sign-in), a per-request nonce
-  Content-Security-Policy, PII redaction before chat storage and AI calls, safe redirects and an audit log.
-- **Speed where the demo needs it:** fixed a framework quirk that held pages up to 4 seconds after an action (now
-  40 to 85 ms), and cut the wizard's JavaScript from 34.6 kB to 7.1 kB.
-
-![Volunteer CV: hours given, charities helped, shifts completed and the credential wallet](img/kindred/volunteer-cv.jpg)
-
-## Results
-- **Live in two days:** 37 commits and 9 merged pull requests, on Vercel and Neon with preview deployments on a
-  separate database branch.
-- **208 automated tests** against a fresh database on every run, plus CI running lint, types, tests and a production
-  build on every pull request.
-- **The judges' path is fast:** landing 0.13 s, Try as Maya to matched shifts 0.34 s, earn the credential 23 ms,
-  book to chat 54 ms, reset the demo 0.18 s (production build, measured in the browser).
-
-## What's next
-- A background-check partner, so "verified" covers identity and safeguarding, issued once and reused like training.
-- Credentials as signed Open Badges, so other platforms can verify them without trusting Kindred's database.
-- Charity single sign-on, notifications, password reset and distance search.
+**How I built it.** I used Claude Code and worked from a written spec and a rules file covering security, the AI fallback and the design system. The rules ask for row rules in the database, a fallback for every AI feature and a demo that can be reset to its starting data. Before a step counted as done, the checks had to pass and the walkthrough had to work in a browser.
 
 ---
-Charities and people in the demo are fictional. The code is private; a walkthrough or read access is available on
-request.
+
+Screens show the app run on my own machine with invented charities, volunteers and shifts. The medal is a 3D render. The code is private and available on request. © 2026 Charles Bingaman
