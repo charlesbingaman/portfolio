@@ -106,7 +106,7 @@ When the money for the day is used up, or no key is set, the AI returns nothing 
 
 ### Architecture
 ```mermaid
-flowchart LR
+flowchart TB
   L[Laptop: own files, first check] --> G[GitHub: shared code, second check]
   G -->|pass| V[Vercel: live site]
   G -->|fail| U[Save undone, note to author]
