@@ -65,7 +65,7 @@ accepts right now, so a dial can never offer an aperture that the lens doesn't h
 </tr>
 </table>
 
-Read the code: [PTP.swift](https://github.com/charlesbingaman/clickstop/blob/main/Sources/CanonPTP/PTP.swift), [CameraSession.swift](https://github.com/charlesbingaman/clickstop/blob/main/Sources/CanonPTP/CameraSession.swift), [Scopes.swift](https://github.com/charlesbingaman/clickstop/blob/main/Sources/LiveTools/Scopes.swift)
+Read the code: [PTP.swift](https://github.com/charlesbingaman/clickstop/blob/main/Sources/PTP/PTP.swift), [CameraSession.swift](https://github.com/charlesbingaman/clickstop/blob/main/Sources/CanonPTP/CameraSession.swift), [Scopes.swift](https://github.com/charlesbingaman/clickstop/blob/main/Sources/LiveTools/Scopes.swift)
 
 <br>
 
