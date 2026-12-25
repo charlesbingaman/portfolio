@@ -1,110 +1,159 @@
-# PayUp: shared expenses that get split right, in any currency
+# PayUp: split the bill, tip included
 
-**[Live](https://yopayup.com)** · Role: founder, product, design and engineering (solo, AI-assisted) · Aug–Sep 2026 ·
-TypeScript · Next.js · Postgres · Claude API · Cloudflare · Vercel
+PayUp is an app for people who share costs: photograph the receipt, tap who had what, add the tip, and everyone sees what they owe. I designed and built all of it.
 
-![PayUp on desktop and phone](img/payup/app-hero-framed.jpg)
-*A household circle on desktop and the overview on the installable mobile app (demo data, fictional people).*
+**Live:** [yopayup.com](https://yopayup.com) (web app, installs on a phone) · Role: product, design and engineering (solo, built with Claude Code) · TypeScript · Next.js · Postgres · Claude API
+
+![A paper receipt with a handwritten tip, next to a phone that shows what each of four friends owes](img/payup/hero.jpg)
+*The tip is written on the paper after the bill is printed. The phone shows the same $118.60 split between four friends. The app is real, the people and the restaurant are invented.*
 
 ## TL;DR
-- **Customer problem:** shared households split money across currencies, receipts and unequal contributions, and apps built
-  for a weekend trip break down.
-- **Workflow and agents:** one typed sentence or a receipt photo becomes a correctly split expense (162 currencies, 5
-  languages), and an AI assistant such as Claude can run the household's admin through **17 MCP tools** behind PayUp's own
-  OAuth server: 7 read tools and 10 that file or edit. It can read and file, never settle.
-- **Why the agents must be safe:** an AI that writes to a ledger can invent a person or an amount, or run up a bill. So every
-  AI field is re-validated, spend is capped before the call, and no tool exists that finishes anything (settle, mark done,
-  confirm). A test asserts those tools are absent.
-- **Built like a product, not a demo:** 377 commits and 85 merged pull requests in 25 active days, 60 test files gated in CI.
+- **What it does:** splits a restaurant bill dish by dish. It also keeps track of a household's or a trip's other bills, repeating payments, shopping list and chores.
+- **Why I built it:** none of the splitting apps I found handled an American receipt well enough, where tax and tip come on top of what you ordered.
+- **What the AI does:** it reads the receipt and fills in the form. A person checks the form, and only people can say that a debt is paid.
+- **Where the money goes:** straight from friend to friend. PayUp keeps count and never touches it.
+- **Where it stands:** live. [The last section](#proof-what-is-tested-and-what-is-not) says what is not proven yet.
 
-## The problem
-Splitting apps handle a weekend trip but strain under a shared household: rent in one currency, a holiday in another,
-receipts with tax and tip, and one person quietly covering more than their share.
+<br>
 
-## The agents at work
-- **Entry agent.** "Paid $63.24 for groceries at Whole Foods, split with the flat" fills in amount, category, place and
-  group. A receipt photo or PDF becomes line items each person claims. The model may answer "not sure" instead of guessing,
-  and the output is schema-checked and re-validated, so a hallucinated person or amount is never written.
-- **Assistant over MCP.** Claude connects through PayUp's own OAuth server (dynamic client registration, PKCE, rotating
-  refresh tokens, audience binding). Every tool checks circle membership, including the fan-out across all circles, which
-  is the easiest place to leak by accident. `list_upcoming` merges payments and chores onto one timeline so the assistant
-  does not have to reconcile two lists. Invites it creates stay pending until a person accepts.
-- **Containment before the call.** The file's real type is checked from its bytes, daily per-user limits apply, and
-  per-user and platform-wide monthly spend ceilings are charged at worst case before the call, then reconciled.
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/payup/page/1-dinner-dark.svg"><img src="img/payup/page/1-dinner-light.svg" width="100%" alt="Dinner: Maya pays $118.60 for four friends"></picture>
 
-## Approach and key decisions
-- **Record the money, never move it.** PayUp keeps the ledger; people settle wherever they already pay each other. No
-  payment licensing, no custody risk, faster to ship.
-- **Balances are computed on read, never stored,** so the ledger can't drift.
-- **Each expense freezes its own exchange rate;** conversion is display-only and netting never crosses currencies.
-- **AI fills in, humans decide.** The model may answer "not sure" rather than guess, every field is re-validated, and
-  anything final (like settling a debt) stays a human action.
-- **Cost containment before the AI call, not after:** spend is charged at worst case up front, then reconciled.
+## Dinner: the bill that started it
 
-## What it does
-- **Natural-language and receipt entry:** "Paid $63.24 for groceries at Whole Foods, split with the flat" fills in
-  amount, category, place and group; a receipt photo or PDF becomes line items each person claims.
-- **Five split methods** (equal, exact, percent, shares, by item), plus **Smart Settle**, which nets a tangle of IOUs
-  down to the fewest payments.
-- **162 currencies and 5 languages,** each amount kept in the currency it was paid in; emails in the recipient's language.
-- **Households, not just trips:** chores, recurring payments, a shared shopping list, and gentle nudges when one person
-  is fronting most of a category.
-- **Works with Claude:** a built-in connector lets an AI assistant read balances and file expenses or chores.
+In the US, the price on the menu is not the price you pay. Tax is added at the bottom of the receipt, and the tip comes later, by hand. So somebody sits there with a calculator, or everyone pays the same and the person with the salad pays for the fish.
 
-![Add expense from a sentence](img/payup/app-add-expense-from-text.jpg)
-*One sentence in, a filled form out: amount, group, category and description, ready to check.*
+I looked for an app that reads the receipt and deals with tax and tip properly. None I found went deep enough. I also wanted repeating payments, the shopping list and the chores in the same place, because the same people share them.
 
-![Receipt split by item](img/payup/app-receipt-split-by-item.jpg)
-*A receipt split by item: each line goes to whoever claimed it, with tax spread proportionally.*
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/payup/page/map-dark.svg"><img src="img/payup/page/map-light.svg" width="720" alt="Six steps: Maya photographs the receipt, PayUp's AI fills in the form, Maya checks it and saves, friends see what they owe, they pay Maya outside PayUp, Maya confirms it arrived"></picture></p>
 
-![Circle overview](img/payup/app-circle-overview.jpg)
-*A household circle: who owes whom, expenses, chores and the shopping list in one place.*
+*The money in step 5 moves through whatever the friends already use.*
 
-![Mobile shopping list](img/payup/app-mobile-shopping-list.jpg)
-*The shared shopping list on a phone, sorted into aisles automatically.*
+![Three phones: a flat's balance and bills, a shopping list sorted by aisle, and chores that take turns](img/payup/phones.jpg)
+*The same friends as flatmates. The shopping list sorts itself by aisle, and chores take turns.*
 
-## Three hard problems
-**1. Money that is right in every currency.** An audit found four display bugs that summed or dropped amounts across
-currencies. The fix was a rule, not a patch: frozen per-expense rates, display-only conversion, no cross-currency
-netting, and missing rates shown as missing rather than guessed. Currency rounding rules ship with the app so server and
-browser always agree. Each bug is pinned by a regression test.
+<br>
 
-![Multi-currency activity](img/payup/app-multi-currency-activity.jpg)
-*Activity across circles, every amount kept in the currency it was paid in.*
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/payup/page/2-receipt-dark.svg"><img src="img/payup/page/2-receipt-light.svg" width="100%" alt="Receipt: AI reads it, Maya adds the $18 tip"></picture>
 
-**2. Putting a paid AI call behind a public form.** Each request passes layered containment: the file's real type is
-checked from its bytes, daily per-user limits apply, and per-user and platform-wide monthly spend ceilings are charged
-before the call. Structured output plus re-validation means a hallucinated person or amount is never written.
+## Receipt: read the paper, then add the tip
 
-**3. Letting an AI assistant operate the app safely.** PayUp is its own OAuth authorization server exposing 17 Model
-Context Protocol tools, each gated on group membership. When tokens were issued but calls never arrived, the cause was
-an edge bot rule silently blocking one user agent before it reached the app; a narrowly scoped firewall exception fixed it.
+![The receipt is scanned, each dish goes to the person who ate it, and typing the tip changes all four amounts](img/payup/receipt.webp)
+*Watch the four amounts when the tip is typed. The app is real, the AI's answer is a stand-in I wrote for this demo.*
 
-![Smart Settle](img/payup/app-smart-settle.jpg)
-*Settling a trip: Smart Settle has already netted the debts, separately for each currency.*
+- **Dishes first.** Every dish starts as shared by everyone. You tap the people who had it.
+- **Tax and tip follow the food.** They are divided in proportion to what each person ordered, never evenly. Theo had the sea bass, so he carries $5.97 of the tip. Jonas had the salad and carries $3.03.
+- **The tip stays open.** The tip may be written after the photo was taken. So you can still type it in, right above the four amounts, and each keystroke works them out again.
+- **Doubts are marked.** The model lists the fields it isn't sure it read correctly, and the form marks those in red.
 
-## Architecture
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/payup/page/3-sentence-dark.svg"><img src="img/payup/page/3-sentence-light.svg" width="100%" alt="Sentence: one typed sentence works too"></picture>
+
+## Sentence: no receipt, one line of text
+
+![A typed sentence fills in the form, the shares appear, and the saved bill shows four amounts](img/payup/entry.webp)
+*A grocery bill this time: three shares for Maya, two each for Theo and Priya, one for Jonas. The AI's answer is a stand-in here too.*
+
+The model has to answer in fixed fields and is told never to guess an amount. It picks people from a list, and PayUp drops anyone who isn't in the group. It can still misread a number, so the result is a draft.
+
+**The spending limit that could be passed.** Each reading costs me money, so one person can cause at most $1 of AI cost per 30 days, and everyone together $25. The first version checked the total, called the model and then added the cost. Many requests at the same moment would all have seen the same total and passed. I found that in an audit of my own code. Now the highest possible price is set aside in one database step before the call and corrected afterwards.
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/payup/page/4-split-dark.svg"><img src="img/payup/page/4-split-light.svg" width="100%" alt="Split: everyone pays for what they ate. Maya $31.58, Theo $39.32, Priya $27.72, Jonas $19.98"></picture>
+
+## Split: every cent has to go somewhere
+
+Split $53.74 between 13 people and each owes $4.1338. An early version gave twelve people $4.13 and the last one $4.18. Now the leftover cents go out one at a time: five people pay $4.14, eight pay $4.13.
+
+**The bill that would have shrunk.** Early itemized bills stored the total, but not the tax and tip inside it. When you opened one to edit it, the form added up the dishes and came out $7.28 short. Saving would have erased that from what people owed. The form now puts the difference back as tax. Nobody's share changes, and a test holds that.
+
+**The yen that went missing.** Shares in every currency were rounded to hundredths, but a yen has none. So 1,000 yen between three people showed 333 three times. Now each currency is split in its own smallest unit: 334, 333, 333. One limit remains. The Kuwaiti dinar has three decimals and the database keeps two, so dinars are split to hundredths.
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/payup/page/5-currency-dark.svg"><img src="img/payup/page/5-currency-light.svg" width="100%" alt="Currency: euros and pounds stay separate"></picture>
+
+## Currency: never add euros to pounds
+
+![Bills from a trip, five in euros and one in pounds, next to one balance in dollars](img/payup/currency.jpg)
+*A trip to Lisbon. Each bill stays in the currency it was paid in. Only the balance is converted, for the person looking.*
+
+Several screens once got this wrong. One added different currencies together, another silently left some out, and each number looked plausible. Now debts are kept per currency and converted only for display, in one place. Without an exchange rate, the amount is shown as not converted.
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/payup/page/6-settle-dark.svg"><img src="img/payup/page/6-settle-light.svg" width="100%" alt="Settle: Theo and Priya have paid Maya back, Jonas still owes $19.98"></picture>
+
+## Settle: fewer payments, and someone who says it arrived
+
+PayUp adds up what each person owes and is owed, then matches the largest debt with the largest credit until nothing is left.
+
+![Two payments with their reasons: €73.23 to Ines and £9.50 to Priya](img/payup/settle.jpg)
+*Maya owes Ines €116.20, and the others owe Maya €42.97 between them. One payment of €73.23 covers both. The pounds stay a separate payment.*
+
+- **Fewer, not always the fewest.** In some groups a cleverer match would save one more payment. I kept the method that is easier to explain.
+- **The person who is owed has the last word.** By default "I paid" stays pending and changes no balance until they confirm it.
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/payup/page/7-claude-dark.svg"><img src="img/payup/page/7-claude-light.svg" width="100%" alt="Claude: AI enters bills, people confirm payments"></picture>
+
+## Claude: it can enter a bill, not settle one
+
+PayUp also connects to Claude, the AI assistant, so I can ask it what I owe or tell it to add a bill. It has entered real expenses for me on the live app. The connection uses the Model Context Protocol (MCP).
+
+| Claude can | Claude can't |
+|---|---|
+| Read groups, balances, bills and chores (7 tools) | Settle a debt or confirm a payment |
+| Add bills, groups, chores and repeating payments, and invite people (10 tools) | Mark a chore as done |
+| Act only in groups you belong to | Add anyone directly: an invitation waits until the person accepts |
+
+Nobody can switch the right-hand column on. Those tools don't exist, and a test fails if one appears. A runaway assistant also meets limits, such as 40 bills a day.
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/payup/page/8-proof-dark.svg"><img src="img/payup/page/8-proof-light.svg" width="100%" alt="Proof: the four shares add up to $118.60"></picture>
+
+## Proof: what is tested and what is not
+
+| What | How it is checked |
+|---|---|
+| **Shares add up to the bill** | Tests on every way to split, including the 13 people and the yen |
+| **Balances agree** | Calculated in TypeScript and in SQL, and a test compares the two on a real Postgres |
+| **Currencies stay apart** | Tests for display and for settling, including a currency without a rate |
+| **Claude's tools** | A test lists all 17 by name and checks that none can settle, confirm or complete. Real use: confirmed by me |
+| **Five languages** | 2,153 texts in each, and a check that fails if one is missing |
+| **All unit tests, run for this page** | 801 of 803 passed on my Mac. One of the other two passes on a newer Node version, the other needs the hosted database's driver |
+
+| Not done or not proven | |
+|---|---|
+| **How often receipts are read correctly** | Not measured. That is why a person checks the form |
+| **Many users at once** | No load test yet |
+| **Live updates** | A change by someone else appears when the page reloads |
+
+### Architecture
 ```mermaid
 flowchart LR
-  U[Browser / PWA] --> CF[Cloudflare edge + WAF]
-  AI[Claude via MCP] --> CF
-  CF --> V[Next.js on Vercel<br/>server actions, OAuth server, MCP, cron]
-  V --> DB[(Neon Postgres)]
-  V --> R2[(Cloudflare R2<br/>receipts, files)]
-  V --> LLM[Anthropic Claude<br/>receipt + text parsing]
-  V --> M[Resend<br/>localized email]
-  V --> FX[FX rate APIs]
+  P[Browser or installed web app] --> CF[Cloudflare]
+  A[Claude, over MCP] --> CF
+  CF --> N[Next.js on Vercel]
+  N --> S[Split, balances, settling]
+  S --> DB[(Postgres on Neon)]
+  N --> R[(Private receipt storage, R2)]
+  N --> H[Claude Haiku: reads receipts and sentences]
+  N --> F[Exchange rates, two sources]
+  N --> M[Email, in the reader's language]
 ```
-One codebase serves a desktop dashboard and an installable, thumb-first mobile PWA.
+- **Balances are never stored.** They are worked out from bills and confirmed payments each time.
+- **Receipts are private.** Files are checked by their first bytes, not their name, and never get a public address.
 
-## Quality and security
-Sign-in by passkey, magic link, or password with TOTP. Cloudflare WAF and rate limits at the edge, membership checks on
-every group action, AI spend ceilings, 60 test files and Playwright visual regression in CI.
+### How I built it
+I made the product and design decisions and worked with Claude Code on the code. Type checks, unit tests and a build run on every pull request that touches code.
 
-## Results
-- 377 commits on `main`, 85 merged pull requests, about 73k lines of TypeScript over 25 active days.
-
-![Ask Claude](img/payup/feature-ask-claude.png)
+- **I decided** that no AI may settle a debt.
+- **I checked** who can call what. My audit found twelve server functions that trusted whoever called them. Each one now checks, and a test reads the code and fails if a new one doesn't.
+- **I removed** the sound effects. They were built because they were the last item on a list, not because anyone wanted them.
 
 ---
-Code available on request.
+Screens show the real app, run on my own machine with invented people, places and amounts. The receipt is drawn. The code is private and available on request. © 2026 Charles Bingaman. All rights reserved.
