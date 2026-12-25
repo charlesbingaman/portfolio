@@ -4,8 +4,8 @@ FirstCall is a training app for a phone company's call agents. They practice har
 
 **Live:** [firstcall-psi.vercel.app](https://firstcall-psi.vercel.app) (demo with invented data, one click, no sign-up) · Role: product, design and engineering (solo, built with Claude Code) · JavaScript · Node · Postgres · Claude API
 
-![A phone bill with $186 of roaming charges, next to the practice call where the customer agrees to pay $50](img/firstcall/hero.jpg)
-*The bill and a practice call about it, in the real app. Maria and the phone company are invented, her replies here are scripted rather than AI, and [PIN] and [DOB] mark details the app blacked out.*
+![The FirstCall debrief after a practice call, scored 86 and resolved on the first contact, over a blue call-center headset](img/firstcall/hero.jpg)
+*A real screen after a practice call, over a 3D render of a headset. The call data is demo data, and the score comes from simple rules with no AI running.*
 
 ## TL;DR
 - **The problem:** a caller gets passed from one agent to another. At the invented phone company, that happens on 24% of calls.
@@ -16,7 +16,7 @@ FirstCall is a training app for a phone company's call agents. They practice har
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/1-call-dark.svg"><img src="img/firstcall/page/1-call-light.svg" width="100%" alt="Call: Maria calls about a $186 bill"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/1-call-dark.webp"><img src="img/firstcall/page/1-call-light.webp" width="100%" alt="Call"></picture>
 
 ## Call: the bill that starts it
 
@@ -24,13 +24,13 @@ Maria has come back from her sister's wedding in Mexico to $186 of roaming charg
 
 This page follows her from start to end. She is one of the practice calls in the app, and everything about her is made up. So is Northwind Telecom, the phone company she is calling. A workshop for a large telecommunications company was behind this project.
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/map-dark.svg"><img src="img/firstcall/page/map-light.svg" width="720" alt="Six steps: an agent practices a call with Maria, her card and PIN are blacked out, Claude plays Maria, the app scores the call, the words stay with the agent, teammates see only the score"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/map-dark.svg"><img src="img/firstcall/page/map-light.svg" width="100%" alt="The browser sends text to the FirstCall server, which blacks out PINs and cards, holds limits and caps AI cost. Claude, a speech service and a database are connected to it"></picture></p>
 
-*One practice call. Step 3 uses Claude only while the day's AI budget lasts. After that, scripted replies take over.*
+*A solid line is used on every call. A dotted line is used only sometimes: speech with voice, Claude while the day's AI budget lasts.*
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/2-transfer-dark.svg"><img src="img/firstcall/page/2-transfer-light.svg" width="100%" alt="Transfer: the agent passes Maria on"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/2-transfer-dark.webp"><img src="img/firstcall/page/2-transfer-light.webp" width="100%" alt="Transfer"></picture>
 
 ## Transfer: why callers get passed on
 
@@ -45,7 +45,7 @@ That is why the answer isn't only training. Training can teach a fix, but it can
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/3-money-dark.svg"><img src="img/firstcall/page/3-money-light.svg" width="100%" alt="Money: passing Maria on costs money"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/3-money-dark.webp"><img src="img/firstcall/page/3-money-light.webp" width="100%" alt="Money"></picture>
 
 ## Money: what a hand-off costs, and what a fix is worth
 
@@ -63,22 +63,14 @@ More authority isn't free. A higher limit on bill credits means fewer hand-offs 
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/4-practice-dark.svg"><img src="img/firstcall/page/4-practice-light.svg" width="100%" alt="Practice: agents practice with an AI Maria"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/4-practice-dark.webp"><img src="img/firstcall/page/4-practice-light.webp" width="100%" alt="Practice"></picture>
 
 ## Practice: the call before it is real
 
 ![An agent apologizes, checks who is calling, backdates the roaming add-on and ends the call with a score](img/firstcall/call.webp)
-*Watch the charges drop to $50 once the add-on is backdated. Replies, suggestions and score here come from scripts and simple rules, so that no paid AI was used.*
+*Watch the suggested next step, then the charges dropping to $50 once the add-on is backdated. Replies, suggestion and score come from scripts and simple rules, so that no paid AI was used.*
 
-The agent types or speaks. With voice, the browser turns speech into text, and its maker may process the audio. The screen has the account and the bill, and buttons with real limits: nothing changes until identity is checked, and credits above the limit are blocked.
-
-<table><tr>
-<td width="50%"><img src="img/firstcall/copilot.jpg" width="100%" alt="A suggested next step with wording the agent can use"></td>
-<td width="50%"><img src="img/firstcall/debrief.jpg" width="100%" alt="A score of 86 with six skills"></td>
-</tr><tr>
-<td><sub><b>Help during the call.</b> The assistant suggests one next step, inside the same limits as the agent.</sub></td>
-<td><sub><b>A score after it.</b> Solved on the first call, with six skills rated.</sub></td>
-</tr></table>
+The agent types or speaks. With voice, the browser turns speech into text, and its maker may process the audio. The screen has the account and the bill, an assistant that suggests one next step, and buttons with real limits: nothing changes until identity is checked, and credits above the limit are blocked.
 
 With AI on, Claude plays the customer, suggests steps, rates how the agent listened and took charge, and writes what to say instead. In a practice call, whether the problem was solved is never the AI's opinion. The code reads it from what the agent actually did.
 
@@ -90,7 +82,7 @@ Three things make it safe to leave a demo like this open:
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/5-test-dark.svg"><img src="img/firstcall/page/5-test-light.svg" width="100%" alt="Test: try it on some teams first"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/5-test-dark.webp"><img src="img/firstcall/page/5-test-light.webp" width="100%" alt="Test"></picture>
 
 ## Test: how I would find out if it works
 
@@ -103,7 +95,7 @@ It also works out how many agents the trial needs: 81 in each group to notice a 
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/6-proof-dark.svg"><img src="img/firstcall/page/6-proof-light.svg" width="100%" alt="Proof: solved, Maria pays $50 and not $186"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/6-proof-dark.webp"><img src="img/firstcall/page/6-proof-light.webp" width="100%" alt="Proof"></picture>
 
 ## Proof: what is tested and what is not
 
@@ -146,4 +138,4 @@ I built it with Claude Code on my [hackathon template](hackathon-template.md), w
 - **What checks a change:** tests, safety rules and a scan for secrets check what is pushed, and a change that fails them is undone automatically.
 
 ---
-The phone company, its numbers, its customers and its agents are invented. Screens show the real app, run on my own machine without paid AI. The bill is drawn. The code is private and available on request. © 2026 Charles Bingaman. All rights reserved.
+The phone company, its numbers, its customers and its agents are invented. The headset is a 3D render. Screens show the real app, run on my own machine without paid AI. The code is private and available on request. © 2026 Charles Bingaman. All rights reserved.
