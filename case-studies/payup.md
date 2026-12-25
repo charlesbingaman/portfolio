@@ -52,7 +52,7 @@ I looked for an app that reads the receipt and deals with tax and tip properly. 
 ## Sentence: no receipt, one line of text
 
 ![A typed sentence fills in the form, the shares appear, and the saved bill shows four amounts](img/payup/entry.webp)
-*Three shares for Maya, two for Theo and Priya, one for Jonas. The AI's answer is a stand-in here too.*
+*A grocery bill this time: three shares for Maya, two each for Theo and Priya, one for Jonas. The AI's answer is a stand-in here too.*
 
 The model has to answer in fixed fields and is told never to guess an amount. It picks people from a list, and PayUp drops anyone who isn't in the group. It can still misread a number, so the result is a draft.
 
