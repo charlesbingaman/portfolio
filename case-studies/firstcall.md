@@ -24,7 +24,7 @@ Maria has come back from her sister's wedding in Mexico to $186 of roaming charg
 
 This page follows her from start to end. She is one of the practice calls in the app, and everything about her is made up. So is Northwind Telecom, the phone company she is calling. A workshop for a large telecommunications company was behind this project.
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/map-dark.svg"><img src="img/firstcall/page/map-light.svg" width="720" alt="Six steps: an agent takes Maria's practice call, her card and PIN are blacked out, Claude plays Maria, the app scores the call, the words stay with the agent, teammates see only the score"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/firstcall/page/map-dark.svg"><img src="img/firstcall/page/map-light.svg" width="720" alt="Six steps: an agent practices a call with Maria, her card and PIN are blacked out, Claude plays Maria, the app scores the call, the words stay with the agent, teammates see only the score"></picture></p>
 
 *One practice call. Step 3 uses Claude only while the day's AI budget lasts. After that, scripted replies take over.*
 
