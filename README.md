@@ -1,62 +1,69 @@
 # Charles Bingaman: selected work
 
-I build AI agents that run real workflows, and the evals and guardrails that make them safe to rely on. I build with
-Claude Code and have several shipped products, mostly solo; the two hackathon projects were team efforts and say so.
-The agent case studies below follow one chain: the customer problem, the workflow, the agent at the center, why it has to
-be strong, how I made it reliable, and the outcome. Code is mostly private and available on request; Clickstop's is public to read.
+I design and build software with AI in it, and I set the limits that decide what the AI may do. Most of these projects I made alone, with Claude Code. Each case study says what I tested and what is not proven yet.
 
-## [PayUp](case-studies/payup.md): shared expenses that get split right, in any currency
-[![PayUp](case-studies/img/payup/app-hero-framed.jpg)](case-studies/payup.md)
-One typed sentence or a receipt photo becomes a correctly split expense across 162 currencies, and an AI assistant can
-run the household's admin through 17 MCP tools. It can read and file, but no tool settles anything, and a test asserts that. 377 commits in 25 active days.
-[Case study](case-studies/payup.md) · [Live](https://yopayup.com)
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="case-studies/payup.md"><img src="img/covers/payup.jpg" width="100%" alt="A paper receipt with a handwritten tip, next to a phone showing what each friend owes"></a>
+<h3><a href="case-studies/payup.md">PayUp</a></h3>
+<p><b>Splits the bill, tip included.</b> A receipt photo becomes a split, dish by dish, with the tax and the handwritten tip shared fairly. AI fills in the form. Only people can say that a debt is paid.</p>
+<p><a href="case-studies/payup.md">Case study</a> · <a href="https://yopayup.com">Live</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="case-studies/clickstop.md"><img src="img/covers/clickstop.jpg" width="100%" alt="Clickstop's shooting screen above a machined aluminum lens ring"></a>
+<h3><a href="case-studies/clickstop.md">Clickstop</a></h3>
+<p><b>The whole photo studio on one Mac.</b> A Mac app that runs the camera, shows the shoot to the client and checks each photo for mistakes. Everything happens on the Mac, with no account and no server.</p>
+<p><a href="case-studies/clickstop.md">Case study</a> · <a href="https://github.com/charlesbingaman/clickstop">Code</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="case-studies/firstcall.md"><img src="img/covers/firstcall.jpg" width="100%" alt="A practice call scored 86, above a blue call-center headset"></a>
+<h3><a href="case-studies/firstcall.md">FirstCall</a></h3>
+<p><b>Practice for hard customer calls.</b> Call-center agents practice on a customer played by AI, then see how they did. A demo with an invented phone company and invented numbers.</p>
+<p><a href="case-studies/firstcall.md">Case study</a> · <a href="https://firstcall-psi.vercel.app">Live demo</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="case-studies/vero.md"><img src="img/covers/vero.jpg" width="100%" alt="The app's daily page above an open file drawer with paper tabs"></a>
+<h3><a href="case-studies/vero.md">Vero</a></h3>
+<p><b>A private archive my AI agents can read.</b> It files my documents and lets Claude answer questions from them. Files it recognizes as passports or tax forms never reach an AI model.</p>
+<p><a href="case-studies/vero.md">Case study</a> · <a href="https://myown.life">Live, private</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="case-studies/kindred.md"><img src="img/covers/kindred.jpg" width="100%" alt="A screen saying Food Safety earned, above an enamel medal"></a>
+<h3><a href="case-studies/kindred.md">Kindred</a></h3>
+<p><b>Train once, volunteer at several charities.</b> A hackathon project. One short course counts at every charity that asks for it, and the server grades the quiz before any shift opens. The charities are invented.</p>
+<p><a href="case-studies/kindred.md">Case study</a> · <a href="https://kindred-seven-gold.vercel.app">Live demo</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="case-studies/photo-site.md"><img src="img/covers/photo-site.jpg" width="100%" alt="My career list above a light table with landscape prints and a loupe"></a>
+<h3><a href="case-studies/photo-site.md">My sites</a></h3>
+<p><b>Two websites, one photo library.</b> My personal site and my photography site, run from one place. A photo can say where it was taken, so I set how much of that each page may show.</p>
+<p><a href="case-studies/photo-site.md">Case study</a> · <a href="https://charlesbingaman.com">Live</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="case-studies/hackathon-template.md"><img src="img/covers/hackathon-template.jpg" width="100%" alt="A dark app screen above a tray of machined blue blocks"></a>
+<h3><a href="case-studies/hackathon-template.md">Hackathon template</a></h3>
+<p><b>A safe start for a group app.</b> Sign-in, a database and security checks are in place before the first idea is built, so each person can add a part of their own.</p>
+<p><a href="case-studies/hackathon-template.md">Case study</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="case-studies/whatsthemove.md"><img src="img/covers/whatsthemove.jpg" width="100%" alt="A group plan with votes above a night model of central Boston"></a>
+<h3><a href="case-studies/whatsthemove.md">What's the Move Boston</a></h3>
+<p><b>Decide what to do tonight.</b> A hackathon project for planning a night out with friends. I built the base app, the group plans with voting, friends and invitations.</p>
+<p><a href="case-studies/whatsthemove.md">Case study</a> · <a href="https://whatsthemoveboston.com">Live demo</a></p>
+</td>
+</tr>
+</table>
 
-## [Clickstop](case-studies/clickstop.md): the whole photo studio on one Mac
-[![Clickstop](case-studies/img/clickstop/hero.jpg)](case-studies/clickstop.md)
-A native Mac app that runs the camera by cable or Wi-Fi (Canon EOS today, more brands coming soon), puts an encrypted remote on any phone or tablet, shows the shoot to the client,
-listens, checks each photo for mistakes, and makes choosing fast: the next 45 megapixel photo is on screen in 5 ms. All of it runs on the Mac, with no account, server or upload.
-It speaks the camera's own protocol without the maker's developer kit. It is written in Swift and SwiftUI, follows Apple's Human Interface Guidelines, and every change has to pass more than 580 tests.
-[Case study](case-studies/clickstop.md) · [Code](https://github.com/charlesbingaman/clickstop)
+<sub>The screens are the real apps, with demo data or my own photos. The objects under them are 3D renders. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</sub>
 
-## [FirstCall](case-studies/firstcall.md): why calls get transferred, what fixing it is worth, and the AI that fixes it
-[![FirstCall](case-studies/img/firstcall/landing.png)](case-studies/firstcall.md)
-A (fictional) operator transfers 24% of its calls. I diagnosed why (training fixes only 43% of avoidable transfers), sized
-each lever in dollars, designed a matched-control pilot, and built the AI practice agent that delivers the training:
-voice calls with an AI customer, a copilot and debriefs, with PII redaction, schema-checked output, a $1/day cost cap and
-a blind coach-vs-AI scoring design. One-click demo, built in one day. The pilot readout is simulated.
-[Case study](case-studies/firstcall.md) · [Live demo](https://firstcall-psi.vercel.app)
-
-## [Vero](case-studies/vero.md): an operating system for your life's information
-[![Vero](case-studies/img/vero/hero-framed.jpg)](case-studies/vero.md)
-It files itself, builds your timeline, claims and connections with evidence, briefs you daily, and gives AI agents safe access. Agents work from it over seven read-only MCP tools, and vaulted documents are never embedded or returned to them. A 30-query retrieval eval gates search quality. 1,398 commits in 28 active days.
-[Case study](case-studies/vero.md) · [Live](https://myown.life) (private)
-
-## [Kindred](case-studies/kindred.md): volunteer once, qualify everywhere
-[![Kindred](case-studies/img/kindred/hero.jpg)](case-studies/kindred.md)
-A two-sided volunteering marketplace where one shared training credential replaces per-charity onboarding: 12 minutes
-of learning unlocks 14 shifts at 6 charities, booking is one tap, and every shift has a group chat. Row-level security
-on every table and AI with a hard daily budget. **Built in two days, 208 tests.**
-[Case study](case-studies/kindred.md) · [Live demo](https://kindred-seven-gold.vercel.app)
-
-## [charlesbingaman.com](case-studies/photo-site.md): a personal site, photo portfolio and client platform on one admin
-[![charlesbingaman.com](case-studies/img/photo-site/personal-hero.jpg)](case-studies/photo-site.md)
-A static, motion-rich personal site (journeys, places lived, a photo atlas) fed by the same admin that runs my
-photography portfolio and client delivery. Publishing is one versioned, restorable action; protected photos never leave
-the photo site, and map locations are rounded on the server. The personal site went live in five active days, built by a
-lead agent managing worker and reviewer agents, with 96 checks gating every merge.
-[Case study](case-studies/photo-site.md) · [Personal site](https://charlesbingaman.com) · [Photography](https://www.charlesbingaman.com)
-
-## [Hackathon template](case-studies/hackathon-template.md): from two questions to a live, secure app a whole team can build on
-[![Hackathon template](case-studies/img/hackathon-template/hero.jpg)](case-studies/hackathon-template.md)
-One command turns an idea and a team list into a live app with a security and design baseline, so 6–8 beginners can
-build on the same live site without breaking it. **FirstCall was its first full run.**
-[Case study](case-studies/hackathon-template.md)
-
-## [What's the Move Boston](case-studies/whatsthemove.md): eight people, mostly beginners, one live app in 90 minutes
-[![What's the Move Boston](case-studies/img/whatsthemove/app-hero-framed.jpg)](case-studies/whatsthemove.md)
-"What should we do tonight?" for solo nights and group plans with voting. I set up the system that let a team of 8
-build on one live site at once. **Built in 90 minutes.**
-[Case study](case-studies/whatsthemove.md) · [Live](https://whatsthemoveboston.com)
+Clickstop's code is public to read. The rest is private and available on request.
 
 ---
 © 2026 Charles Bingaman. All rights reserved.
