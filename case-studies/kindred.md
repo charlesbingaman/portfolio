@@ -39,7 +39,11 @@ Joining an established charity can feel like applying for a job. There is a form
 
 ## Course: one result, several charities
 
-The demo has five short courses. Food Safety L1 is the one the walkthrough follows, and its lessons cite the FDA Food Code, the CDC and FoodSafety.gov. No food safety expert has signed it off, so I would not use it to train real kitchen volunteers yet. Passing gives the volunteer a credential with a version, a score and an expiry date. When it gets close to expiring, a five question refresher leads with the topics they missed before. For skills that need watching in person, a coordinator can mark a credential as practiced. Anyone with the link can then check the name and the credential on a public page.
+The demo has five short courses. Food Safety L1 is the one the walkthrough follows, and its lessons cite the FDA Food Code, the CDC and FoodSafety.gov. No food safety expert has signed it off, so I would not use it to train real kitchen volunteers yet.
+
+Passing gives the volunteer a credential with a version, a score and an expiry date. When it gets close to expiring, a five question refresher leads with the topics they missed before.
+
+For skills that need watching in person, a coordinator can mark a credential as practiced. Anyone with the link can then check the name and the credential on a public page.
 
 <br>
 
@@ -49,9 +53,8 @@ The demo has five short courses. Food Safety L1 is the one the walkthrough follo
 
 In the demo data, Food Safety L1 is required by 14 shifts across all 6 invented charities. Ten of those need nothing else. The other four also need Safeguarding, which the demo volunteer Maya already holds, so passing one quiz really does open all 14 for Maya. A locked shift names the missing course and links straight to it. After the quiz, the app counts what has opened and offers the list. Once booked, each shift has a group chat for the people on it.
 
-<img src="img/kindred/phones.jpg" width="100%" alt="Three phone screens: a locked shift asking for Food Safety L1, the earned credential with 14 shifts unlocked for a volunteer who already holds Safeguarding, and a shift group chat.">
-
-<sub><b>Locked, earned, joined.</b> The three screens a new volunteer passes through. The count of 14 includes 4 shifts that also need Safeguarding, which this volunteer already holds. Names and messages are invented.</sub>
+![Three phone screens: a locked shift asking for Food Safety L1, the earned credential with 14 shifts unlocked for a volunteer who already holds Safeguarding, and a shift group chat.](img/kindred/phones.jpg)
+*A locked shift, the earned credential and the shift's group chat. Names and messages are invented.*
 
 <br>
 
@@ -59,7 +62,11 @@ In the demo data, Food Safety L1 is required by 14 shifts across all 6 invented 
 
 ## Quiz: graded where you can't edit it
 
-A credential that the browser could award to itself would be worth nothing. The answer key therefore sits in a table the app's ordinary database role cannot read, and the server grades each attempt. The Food Safety quiz draws 8 questions from a bank of 30 and needs 7 right. Attempts are rate limited, very fast answers are refused, and a failed attempt has a waiting period before the next one. Booking checks the credential again, so a hidden button is not the only thing in the way. The demo accounts skip the waiting and can fill in the answers, so that a visitor can walk through quickly.
+A credential that the browser could award to itself would be worth nothing. The answer key therefore sits in a table the app's ordinary database role cannot read, and the server grades each attempt.
+
+The Food Safety quiz draws 8 questions from a bank of 30 and needs 7 right. Attempts are rate limited, very fast answers are refused, and a failed attempt has a waiting period before the next one.
+
+Booking checks the credential again, so a hidden button is not the only thing in the way. The demo accounts skip the waiting and can fill in the answers, so that a visitor can walk through quickly.
 
 <br>
 
@@ -67,11 +74,12 @@ A credential that the browser could award to itself would be worth nothing. The 
 
 ## Booking: the last spot goes to one person
 
-Two people can tap the last spot at the same moment. Each booking first writes its own row, then takes a spot only if one is left, and is undone if none is. A test sends two volunteers after one spot and checks that exactly one gets it. Another sends five taps from the same person and checks that only one spot is used. A cancellation promotes the first qualified person on the waitlist in the same transaction. On the charity's side, the roster shows who has booked, which credentials they hold and which are about to expire.
+Two people can tap the last spot at the same moment. Each booking first writes its own row, then takes a spot only if one is left, and is undone if none is. A test sends two volunteers after one spot and checks that exactly one gets it. Another sends five taps from the same person and checks that only one spot is used.
 
-<img src="img/kindred/roster.jpg" width="100%" alt="The charity's volunteer roster, with one credential marked as expiring before a booked shift.">
+A cancellation promotes the first qualified person on the waitlist in the same transaction. On the charity's side, the roster shows who has booked, which credentials they hold and which are about to expire.
 
-<sub><b>The coordinator's view.</b> A credential that runs out before a booked shift is listed first. Everyone shown is invented.</sub>
+![The charity's volunteer roster, with one credential marked as expiring before a booked shift.](img/kindred/roster.jpg)
+*The coordinator's roster, listing invented volunteers and the credentials they hold.*
 
 <br>
 
@@ -79,11 +87,18 @@ Two people can tap the last spot at the same moment. Each booking first writes i
 
 ## AI: useful, capped and optional
 
-Claude suggests shifts to a volunteer, drafts a shift from one sentence for a coordinator and answers questions inside a lesson. All three go through one function. It sets aside the worst case cost before the call, against a cap of one dollar a day, and settles the real cost afterwards. If AI is switched off, over budget, slow or returns something invalid, a written fallback of the same shape appears. Emails, phone numbers, card numbers and addresses are removed from the text first. Names are not removed. The tests run against a fake client, so they check the guard rails and not the quality of the writing.
+Claude does three jobs:
 
-<img src="img/kindred/draft.jpg" width="100%" alt="The new shift form. The AI button reports that AI is resting for today, and the title field holds a fallback draft.">
+- suggests shifts to a volunteer
+- drafts a shift from one sentence for a coordinator
+- answers questions inside a lesson
 
-<sub><b>The fallback, on screen.</b> With no AI available, the form still gets a draft and says that AI is resting.</sub>
+All three go through one function. It sets aside the worst case cost before the call, against a cap of one dollar a day, and settles the real cost afterwards. If AI is switched off, over budget, slow or returns something invalid, a written fallback of the same shape appears.
+
+Emails, phone numbers, card numbers and addresses are removed from the text first. Names are not removed. The tests run against a fake client, so they check the guard rails and not the quality of the writing.
+
+![The new shift form. The AI button reports that AI is resting for today, and the title field holds a fallback draft.](img/kindred/draft.jpg)
+*With no AI available, the form still drafts a title and says that AI is resting.*
 
 <br>
 
