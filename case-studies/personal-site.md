@@ -4,8 +4,8 @@ My own website, split into two halves: what I do on the clock, and what I do off
 
 **Live:** [charlesbingaman.com](https://charlesbingaman.com) · Role: design, writing and engineering (built with Claude Code) · TypeScript · Astro · WebGL
 
-![The On the clock page with my studies and internships, above a landscape of cut paper with nine pins joined by a red thread](img/personal-site/hero.jpg)
-*The window is the live "On the clock" page. The paper landscape is a 3D render, with one pin for each of the nine cities the site names.*
+![The home page split in two: On the clock over a sailing boat, and Off the clock over the Taj Mahal in color, above a landscape of cut paper with pins joined by a red thread](img/personal-site/hero.jpg)
+*The window is the live home page, where a visitor picks a half. The one under the pointer opens up and turns to color. The paper landscape is a 3D render.*
 
 ## TL;DR
 - **Who it is for:** someone who has my name and wants to know what I have done, and what I am like, before we talk.

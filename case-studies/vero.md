@@ -4,7 +4,7 @@ Vero files my documents, works out what they say and lets Claude answer question
 
 **Live:** [myown.life](https://myown.life) (private, sign-in only) · Role: product, design and engineering (solo, built with Claude Code) · TypeScript · Next.js · Postgres with pgvector · Claude, OpenAI and Voyage · MCP
 
-![An open black file drawer with paper tabs, one of them a black tab marked Vault, behind the app's daily brief](img/vero/hero.jpg)
+![The app's daily brief, with tasks for the week and the calendar, above an open black file drawer labelled Vero](img/vero/hero.jpg)
 *The drawer is a 3D render. The screen is the real app, run on my own machine with an invented person and invented documents.*
 
 ## TL;DR

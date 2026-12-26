@@ -4,7 +4,7 @@ A web app for picking a night out in Boston. For this hackathon project I built 
 
 **Live:** [whatsthemoveboston.com](https://whatsthemoveboston.com) (a demo: no sign-up, and a reload starts it over) · Hackathon project · Plain JavaScript · Node · Vercel · Claude Code
 
-![A group plan called Friday night out, with three options and their votes, above a night model of central Boston](img/whatsthemove/hero.jpg)
+![A group plan called Friday night out, with six options to vote on, above a night model of central Boston](img/whatsthemove/hero.jpg)
 *The city is a 3D render. The screen is the real app with demo data. [Map data © OpenStreetMap contributors](https://www.openstreetmap.org/copyright).*
 
 ## TL;DR
