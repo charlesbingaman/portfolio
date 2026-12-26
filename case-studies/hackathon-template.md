@@ -4,7 +4,7 @@ A private starting kit for hackathon teams. It gives them one web app with sign-
 
 **Live:** no public link (private starting kit) · Role: design and engineering (solo, built with Claude Code) · JavaScript · Postgres · Claude API · Vercel · GitHub Actions
 
-![A dark app screen with a poll, above six machined blocks labelled Sign-in, Database, AI with a cap, Polls, Notes and Your part](img/hackathon-template/hero.jpg)
+![A dark app screen with nine notes from a team getting ready to present, above machined blocks labelled Polls, Notes and Your part](img/hackathon-template/hero.jpg)
 *The blocks are a 3D render. The screen above them is the real app, run from a clean copy, with demo data.*
 
 ## TL;DR

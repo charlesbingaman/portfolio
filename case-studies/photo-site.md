@@ -4,7 +4,7 @@ The working library behind my photography: I sort a shoot, search it in plain wo
 
 **Live:** [charlesbingaman.com/photography](https://charlesbingaman.com/photography) · Role: product, design and engineering (built with Claude Code) · TypeScript · Next.js · Postgres
 
-![The photo library, with landscapes grouped by day, above a light table with prints and a loupe](img/photo-site/hero.jpg)
+![The photo library, showing a day on the Normandy coast, above a light table with prints of the same photos and a loupe](img/photo-site/hero.jpg)
 *The window is the real admin, run as a demo copy with my own photos. The light table is a 3D render, and the prints on it are mine too.*
 
 ## TL;DR
@@ -19,7 +19,7 @@ The working library behind my photography: I sort a shoot, search it in plain wo
 
 ## Library: sort a shoot from the keyboard
 
-![Going through landscapes one at a time and marking each as a pick or a reject](img/photo-site/cull.webp)
+![Going through photos of Normandy one at a time and marking each as a pick or a reject](img/photo-site/cull.webp)
 *Culling: P keeps a photo, X rejects it, and the next one is an arrow key away. My photos in a demo copy; the scores in the corner are invented.*
 
 A shoot has many near-copies. The library treats photos as one burst only if they were taken within 10 seconds of each other and also look almost the same. Time alone joined different moments, and looks alone joined different portraits against the same wall.
@@ -84,7 +84,7 @@ A project can be public, open by a password link, or tied to named accounts. It 
 
 ## Print: a poster from a shoot
 
-<p align="center"><img src="img/photo-site/posters.jpg" width="80%" alt="Two poster layouts made from one gallery: a single landscape, and a contact sheet of twelve photos"></p>
+<p align="center"><img src="img/photo-site/posters.jpg" width="80%" alt="Two poster layouts made from one gallery: one photo of Mont Saint-Michel, and three tall photos side by side"></p>
 
 *Two layouts the poster tool made from one demo gallery.*
 

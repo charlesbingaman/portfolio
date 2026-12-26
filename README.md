@@ -29,13 +29,13 @@ I design and build software with AI in it, and I set the limits that decide what
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="case-studies/vero.md"><img src="img/covers/vero.jpg" width="100%" alt="The app's daily page above an open file drawer with paper tabs"></a>
+<a href="case-studies/vero.md"><img src="img/covers/vero.jpg" width="100%" alt="The app's daily page above an open file drawer labelled Vero"></a>
 <h3><a href="case-studies/vero.md">Vero</a></h3>
 <p><b>A private archive my AI agents can read.</b> It files my documents and lets Claude answer questions from them. Files it recognizes as passports or tax forms never reach an AI model.</p>
 <p><a href="case-studies/vero.md">Case study</a> · <a href="https://myown.life">Live, private</a></p>
 </td>
 <td width="50%" valign="top">
-<a href="case-studies/kindred.md"><img src="img/covers/kindred.jpg" width="100%" alt="A screen saying Food Safety earned, above an enamel medal"></a>
+<a href="case-studies/kindred.md"><img src="img/covers/kindred.jpg" width="100%" alt="A volunteer start page with suggested shifts, above an enamel medal"></a>
 <h3><a href="case-studies/kindred.md">Kindred</a></h3>
 <p><b>Train once, volunteer at several charities.</b> A hackathon project. One short course counts at every charity that asks for it, and the server grades the quiz before any shift opens. The charities are invented.</p>
 <p><a href="case-studies/kindred.md">Case study</a> · <a href="https://kindred-seven-gold.vercel.app">Live demo</a></p>
@@ -43,13 +43,13 @@ I design and build software with AI in it, and I set the limits that decide what
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="case-studies/photo-site.md"><img src="img/covers/photo-site.jpg" width="100%" alt="A photo library grouped by day, above a light table with landscape prints and a loupe"></a>
+<a href="case-studies/photo-site.md"><img src="img/covers/photo-site.jpg" width="100%" alt="A photo library showing a day on the Normandy coast, above a light table with prints and a loupe"></a>
 <h3><a href="case-studies/photo-site.md">Photo library</a></h3>
 <p><b>Finds, maps and delivers my photos.</b> The working library behind my photography. I can search it in plain words, publish galleries and give clients their own page. Each place a photo appears has its own rule about showing where it was taken.</p>
 <p><a href="case-studies/photo-site.md">Case study</a> · <a href="https://charlesbingaman.com/photography">Live</a></p>
 </td>
 <td width="50%" valign="top">
-<a href="case-studies/personal-site.md"><img src="img/covers/personal-site.jpg" width="100%" alt="My career list above a landscape of cut paper with pins joined by a red thread"></a>
+<a href="case-studies/personal-site.md"><img src="img/covers/personal-site.jpg" width="100%" alt="The home page split into On the clock and Off the clock, above a landscape of cut paper"></a>
 <h3><a href="case-studies/personal-site.md">Personal site</a></h3>
 <p><b>Who I am, in one scroll.</b> My own website, with a first screen you can paint on and one half each for work and life. It still works with the motion switched off, and nothing is published without me.</p>
 <p><a href="case-studies/personal-site.md">Case study</a> · <a href="https://charlesbingaman.com">Live</a></p>

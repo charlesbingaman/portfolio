@@ -4,7 +4,7 @@ Kindred is a volunteering marketplace where one training course counts at severa
 
 **Live:** [kindred-seven-gold.vercel.app](https://kindred-seven-gold.vercel.app) (demo; its sample shifts have dates that run out) · Role: design and engineering · Next.js · Postgres · Claude API
 
-<img src="img/kindred/hero.jpg" width="100%" alt="The Kindred screen after a quiz: Food Safety L1 earned, 14 shifts at 6 charities unlocked for a volunteer who already holds Safeguarding. Below it, a medal reading Food Safety.">
+<img src="img/kindred/hero.jpg" width="100%" alt="A volunteer's start page in Kindred: a banner offers a 12-minute Food Safety course that unlocks 14 shifts, above three suggested shifts. Below the screen, a gold medal with the Kindred leaf.">
 
 *The screen is the real app showing invented data. The medal is a 3D render. This volunteer already holds the Safeguarding credential, which 4 of the 14 shifts also require.*
 
