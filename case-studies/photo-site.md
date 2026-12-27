@@ -84,11 +84,11 @@ A project can be public, open by a password link, or tied to named accounts. It 
 
 ## Print: a poster from a shoot
 
-<p align="center"><img src="img/photo-site/posters.jpg" width="80%" alt="Two poster layouts made from one gallery: one photo of Mont Saint-Michel, and three tall photos side by side"></p>
+<p align="center"><img src="img/photo-site/poster-builder.webp" width="100%" alt="The poster builder: a photo of Mont Saint-Michel becomes the main picture, the layout changes from a filmstrip to three tall photos to one photo with a map, and the sheet turns black and back to white"></p>
 
-*Two layouts the poster tool made from one demo gallery.*
+*Building a poster from seven of my Normandy photos. A click picks the main photo, another changes the layout, and the sheet redraws.*
 
-I pick a gallery and the library lays out posters from it, ready to print as a PDF. It picks a paper size the photos are sharp enough for, and says why it skipped the bigger ones. A third layout, not shown, draws contour lines of the ground where the photos were taken, from height data I host myself.
+I pick a gallery and get a finished sheet, not a blank page. From there I can swap photos, edit the words on the sheet, change the typeface and go back a step, then save it as a PDF for the printer. The small map is drawn for each poster: the coastline, the line from one photo to the next, and contour lines from height data I host myself. The tool also checks how large each photo can be printed before it goes soft, and picks the paper size from that.
 
 <br>
 
