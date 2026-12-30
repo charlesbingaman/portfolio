@@ -17,8 +17,8 @@ I design and build software with AI in it, and I set the limits that decide what
 <td width="50%" valign="top">
 <a href="case-studies/clickstop.md"><img src="img/covers/clickstop.jpg" width="100%" alt="Clickstop's shooting screen above a machined aluminum lens ring"></a>
 <h3><a href="case-studies/clickstop.md">Clickstop</a></h3>
-<p><b>The whole photo studio on one Mac.</b> A Mac app that runs the camera, shows the shoot to the client and checks each photo for mistakes. Everything happens on the Mac, with no account and no server.</p>
-<p><a href="case-studies/clickstop.md">Case study</a> · <a href="https://github.com/charlesbingaman/clickstop">Code</a></p>
+<p><b>The whole photo studio on one Mac.</b> A Mac app that runs the camera, takes typed and spoken commands, shows the shoot to the client and checks each photo for mistakes. The thinking stays on the Mac, with no account and no server.</p>
+<p><a href="case-studies/clickstop.md">Case study</a> · <a href="https://charlesbingaman.github.io/clickstop/">Website</a> · <a href="https://github.com/charlesbingaman/clickstop">Code</a></p>
 </td>
 <td width="50%" valign="top">
 <a href="case-studies/firstcall.md"><img src="img/covers/firstcall.jpg" width="100%" alt="A practice call scored 86, above a blue call-center headset"></a>
