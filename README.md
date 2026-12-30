@@ -45,7 +45,7 @@ I design and build software with AI in it, and I set the limits that decide what
 <td width="50%" valign="top">
 <a href="case-studies/photo-site.md"><img src="img/covers/photo-site.jpg" width="100%" alt="A photo library showing a day on the Normandy coast, above a light table with prints and a loupe"></a>
 <h3><a href="case-studies/photo-site.md">Photo library</a></h3>
-<p><b>Finds, maps and delivers my photos.</b> The working library behind my photography. I can search it in plain words, publish galleries and give clients their own page. Each place a photo appears has its own rule about showing where it was taken.</p>
+<p><b>Finds, maps and delivers my photos.</b> The working library behind my photography. I can search it in plain words, publish galleries, give clients their own page, and see from a Mac app which exports are still missing. Each place a photo appears has its own rule about showing where it was taken.</p>
 <p><a href="case-studies/photo-site.md">Case study</a> · <a href="https://charlesbingaman.com/photography">Live</a></p>
 </td>
 <td width="50%" valign="top">

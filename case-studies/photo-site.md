@@ -2,7 +2,7 @@
 
 The working library behind my photography: I sort a shoot, search it in plain words, see it on a map, publish galleries and hand pictures to clients. I designed and built it, and I use it for my own photos.
 
-**Live:** [charlesbingaman.com/photography](https://charlesbingaman.com/photography) · Role: product, design and engineering (built with Claude Code) · TypeScript · Next.js · Postgres
+**Live:** [charlesbingaman.com/photography](https://charlesbingaman.com/photography) · Role: product, design and engineering (built with Claude Code) · TypeScript · Next.js · Postgres · Swift
 
 ![The photo library, showing a day on the Normandy coast, above a light table with prints of the same photos and a loupe](img/photo-site/hero.jpg)
 *The window is the real admin, run as a demo copy with my own photos. The light table is a 3D render, and the prints on it are mine too.*
@@ -11,7 +11,8 @@ The working library behind my photography: I sort a shoot, search it in plain wo
 - **Everyday use:** upload, reject the misses, find a picture by describing it, publish a gallery, or give a client a page of their own.
 - **The hard part:** a photo can say where it was taken. Every place it can appear needs its own rule about how much of that to show.
 - **What leaves the library:** every upload, private ones included, goes to paid AI services that describe it, rate it and make it searchable.
-- **Where it stands:** the public galleries are live and the admin is private. [The last section](#proof-what-is-tested-and-what-is-not) says what is not measured.
+- **On the Mac:** a native app compares the folders I export to with the library and uploads the photos I choose. A Lightroom Classic plugin is built on top of it.
+- **Where it stands:** the public galleries are live and the admin is private. The Mac app is installed on my Mac, and the plugin has not run inside Lightroom yet. [The last section](#proof-what-is-tested-and-what-is-not) says what is not measured.
 
 <br>
 
@@ -29,6 +30,26 @@ A shoot has many near-copies. The library treats photos as one burst only if the
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/photo-site/page/map-dark.svg"><img src="img/photo-site/page/map-light.svg" width="640" alt="I upload a photo and the original stays private. My server chooses the crop, paid AI services describe and score it, and the camera gives time and place. From the library come public galleries, client pages and posters, and a second copy goes to another cloud every night"></picture></p>
 
 *One upload, and everything that can come out of it. Deleted photos wait 30 days in a trash before they are gone.*
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/photo-site/page/2-mac-dark.webp"><img src="img/photo-site/page/2-mac-light.webp" width="100%" alt="Mac: from the export folder to the library"></picture>
+
+## Mac: which exports made it to the library
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/photo-site/mac-dark.webp"><img src="img/photo-site/mac-light.webp" width="100%" alt="CB Photos, a Mac app: folders and shoots on the left with a count of missing photos on each, and photos marked On the site or Missing. Six are selected and the button says Upload 3"></picture>
+
+*CB Photos, the Mac app. Six photos are selected and three of them are missing, so the button says Upload 3. The app's test version, with generated pictures.*
+
+I edit in Lightroom and export to folders on my Mac. Those folders also go to Google Drive and OneDrive, and nothing told me which photos had reached the library. CB Photos does. Every folder and shoot shows how many photos are missing, and each photo says whether it is there, missing, or exported again since. It can also check whether the Google Drive or OneDrive copy exists.
+
+**The same photo, exported twice.** An identical file is easy to recognize. A new edit of the same picture is a different file, so the app compares the name, the time it was taken and the shape. If those agree, it offers to replace the old version. If anything is unclear, it asks me.
+
+**A key that can't do much.** Each Mac makes its own key inside Apple's security chip, where it can't be copied out, and I approve it with a passkey. The key can compare, upload and replace photos, and add them to albums. It can't open a photo, read a location, see a client or delete anything.
+
+**Built as a Mac app, not a web page in a window.** It is written in Swift for macOS 27, with Apple's own sidebar, table, toolbar and menus and no outside code. It works from the keyboard, takes photos from a right-click in Finder, runs in Apple's sandbox and is notarized by Apple.
+
+**Straight from Lightroom.** The plugin adds the library to Lightroom Classic's Publish panel. One collection feeds one album, and a photo I edit again is marked to be published again. The plugin holds no key: it hands the files to the Mac app, which uploads them. It passes its tests against a stand-in for Lightroom, and the real program comes next.
 
 <br>
 
@@ -106,15 +127,18 @@ Every night the original files and an encrypted copy of the database go to a sec
 
 | What | How it is checked |
 |---|---|
-| **The whole app** | 3,236 of 3,236 tests passed, run for this page on a copy with no database and no paid service |
+| **The whole app** | 3,279 of 3,279 tests passed, run for this page on a copy with no database and no paid service |
 | **Locations** | Tests on rounding and hiding, plus the build check on who reads coordinates |
 | **Admin access** | A test lists every admin address and fails if one has no sign-in check |
+| **Mac app** | Tests of its uploads against the library's own code on a local server, and 15 interface tests with real clicks and keys, one of them with 17,000 generated photos |
 | **Large library** | With 124,147 made-up photos, a filtered page answered in 40 to 90 ms at the median. A first word search took 1 to 3 seconds |
 | **Speed of the public pages** | The largest picture or heading appeared in 0.16 to 0.26 s, three loads from my Mac on a fast line |
 
 | Not done or not proven | Where it stands |
 |---|---|
 | **How often search finds the right picture** | No labeled test set, so no score |
+| **Mac app on the live library** | Uploads are tested on a local copy. One to the live library is not confirmed yet |
+| **Lightroom plugin** | Tested against stand-ins only, not in Lightroom Classic |
 | **AI titles, ratings and album suggestions** | Not measured. I can correct them by hand |
 | **Privacy from the AI services** | Protected photos are sent too. Protection keeps them off public pages, not away from those services |
 | **Restoring from the second cloud** | A full restore of the files is not proven |
@@ -123,6 +147,8 @@ Every night the original files and an encrypted copy of the database go to a sec
 ```mermaid
 flowchart LR
   A[My admin] --> V[Next.js on Vercel]
+  L[Lightroom Classic plugin, in testing] -.-> M[CB Photos on my Mac]
+  M --> V
   W[Visitors and clients] --> V
   V -. read-only export .-> S[My personal site]
   V --> DB[(Postgres with pgvector)]
@@ -132,6 +158,7 @@ flowchart LR
   DB --> B
 ```
 - **Originals are never public.** Uploads go straight to private storage, and the server makes separate web versions.
+- **The Mac app has its own narrow door.** It signs every request with its key, and I can disconnect a Mac in the settings.
 - **My personal site only reads.** It is [its own project](personal-site.md) and gets one export from here.
 
 ### How I built it
@@ -139,7 +166,8 @@ I made the product and design decisions and worked with Claude Code on the code.
 
 - **I decided** that a location stays hidden until I choose to show it.
 - **I turned down** the location guesser when its numbers did not hold.
+- **I left out** an "upload everything missing" button. I choose what goes up, or switch a folder on so that its new exports follow.
 - **I checked** the backups by having the job compare both sides.
 
 ---
-Library, map, poster and client screens show the real app, run on my own Mac with my own photos, an invented client and invented titles, dates and scores. The code is private. © 2026 Charles Bingaman. All rights reserved.
+Library, map, poster and client screens show the real app, run on my own Mac with my own photos, an invented client and invented titles, dates and scores. The Mac app is shown with generated pictures and invented folders. The code is private. © 2026 Charles Bingaman. All rights reserved.
