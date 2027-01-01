@@ -12,7 +12,7 @@ files and sorts every photo before the lights are off. All of it happens in the 
 ## TL;DR
 - **What it is:** a native Mac app for shooting with the camera connected: live view and full exposure control, a bar that takes typed commands, a remote for any phone or tablet, a page for the client,
   voice commands, assistants that check each photo, culling, first adjustments, import, export and a photo library, with a direct line into Lightroom Classic.
-- **Cameras:** Canon EOS R5, R5 C and 5DS R are currently supported. More models and more brands are coming soon.
+- **Cameras:** Canon EOS R5, R5 C and 5DS R are currently supported, and all three have been tried with the real camera. Most other EOS cameras can be connected too, but so far only simulated ones have been. More brands are coming soon.
 - **What is under it:** the camera's own protocol spoken directly over USB and over Wi-Fi, without the maker's developer kit. End-to-end encryption that works in a browser without a certificate.
   RAW files developed on the graphics chip, 5 to 18 ms per step of a slider. 65,000 lines of Swift in 19 modules, more than 830 tests, no package dependencies.
 - **Why it runs on the device:** a client's unreleased product or a portrait session has no business on somebody else's computer. Speech, picture analysis, captions and
@@ -217,11 +217,12 @@ end tell
 | Tested how | What |
 |---|---|
 | **On my EOS R5** | Control by cable and over Wi-Fi, live view that turns with vertical photos, exposure, tap to focus, taking and copying photos, shutter count, photos arriving in Lightroom |
+| **On a real EOS R5 C and 5DS R** | Connecting, live view, saving photos |
 | **On my iPhone** | The remote control |
 | **In Chromium, Firefox and WebKit** | The encryption of the remote and the client page |
 | **Simulated camera only** | All screens that are new in 1.0, Wi-Fi with a poor connection, series, focus stacks, Bulb, movies, several cameras, reconnecting, battery and drive warnings |
 | **Sample photos or recordings only** | Import, culling, adjusting, export, library, all assistants, voice and typed commands |
-| **Not yet** | The R5 C and 5DS R with a camera in hand, adjustments arriving in a real Lightroom catalog, a paid shoot |
+| **Not yet** | Other EOS models with a camera in hand, adjustments arriving in a real Lightroom catalog, a paid shoot |
 
 ### Architecture
 ```mermaid
