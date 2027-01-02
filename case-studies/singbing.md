@@ -33,7 +33,7 @@ The glockenspiel at the top is the bing in SingBing. Its bars are the bars of th
 You strike it, and nothing on it turns. The headings on this page work the same way, so you can see how much of the song is left.
 
 ![The library: thirteen invented albums in a grid, with the queue beside them](img/singbing/library.jpg)
-*The library keeps the colors of whatever is playing. All albums, names and covers here are invented.*
+*The library with the Ribbons visualizer behind it, in the colors of whatever is playing. All albums, names and covers here are invented.*
 
 <br>
 
@@ -45,7 +45,7 @@ Taking the main color from a cover is easy, and it fails on the covers that need
 writes a second one for it.
 
 ![Six albums with six color schemes, from a neon cover to a gray one and a beige one](img/singbing/schemes.jpg)
-*One layout, six covers. The gray cover gets coral, the beige one gets blue.*
+*One layout, six covers, and a visualizer moving behind each. The gray cover gets coral, the beige one gets blue.*
 
 - **How it chooses:** the cover is reduced to five color groups in OKLCH, a color space built around how people see. Eight pairing rules are tried in order, and the first that fits wins. A gray cover gets
   an invented accent, a loud one gets a calm partner. Any album can be given another pairing by hand.
@@ -69,7 +69,7 @@ of a visualizer is pure black, which an OLED screen shows by switching those pix
 I set one rule for every control: press it or swipe it, but never rotate it. So the volume is a roller that you push up and down, scroll, or drag with a finger. The song itself is the
 progress bar, tall enough for a fingertip.
 
-![The control strip: cover, play button, the song as bars, and the volume roller](img/singbing/strip.jpg)
+![The control strip below a page with Ribbons behind it: cover, play button, the song as bars, and the volume roller](img/singbing/strip.jpg)
 *The strip is on every page. The bars show how loud the song is at each place.*
 
 <table>
