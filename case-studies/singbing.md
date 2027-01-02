@@ -3,8 +3,8 @@
 **Code:** [charlesbingaman/SingBing](https://github.com/charlesbingaman/SingBing) (public to read) · Role: product, design and build (solo, AI-assisted) ·
 Swift 6 · SwiftUI · Metal · Accelerate · MPSGraph · MusicKit · SQLite
 
-![SingBing playing a song, above a glockenspiel with glowing glass bars](img/singbing/hero.jpg)
-*The Now Playing page over the object it is drawn from. The glockenspiel is a 3D render; the app is real, and plays an invented album.*
+![SingBing playing Fast Car by Tracy Chapman over blue and amber halftone dots, above a glockenspiel with glowing glass bars](img/singbing/hero.jpg)
+*A real song, with the Halftone visualizer moving to it behind the page. The app took the blue from the amber cover. The glockenspiel is a 3D render.*
 
 SingBing plays the music I own, from a folder on my Mac. It composes a color scheme for each cover, moves it with the beat, sings along word by word, and can take a song apart
 into voice, drums, bass and the rest.
@@ -29,7 +29,7 @@ enough for 16 inches and calm enough to leave on all evening.
 
 *Solid lines stay on the Mac. Dotted lines cross the network.*
 
-The glockenspiel at the top is the bing in SingBing. Its bars are the bars of the app's song display: amber for what has played, one bright bar for now, blue for what is coming.
+The glockenspiel at the top is the bing in SingBing. Its bars are the bars of the app's song display: what has played on the left, one bright bar for now, what is coming on the right.
 You strike it, and nothing on it turns. The headings on this page work the same way, so you can see how much of the song is left.
 
 ![The library: thirteen invented albums in a grid, with the queue beside them](img/singbing/library.jpg)
@@ -207,5 +207,5 @@ I wrote the brief, chose the design from sets of prototypes, and set the rules. 
 - **Black is part of the design.** In full screen the space between the panels is switched-off pixels, or frosted glass if you prefer it.
 
 ---
-Screenshots show the real app with a demo library. Its albums, artists, covers, lyrics and credits are invented. The Mac pictures were drawn by the app's own views and shaders without a screen, so Liquid Glass highlights are missing. SingBing is an independent
+Screenshots show the real app. The first one plays real songs, and their covers belong to their owners. All others use a demo library whose albums, artists, covers, lyrics and credits are invented. The Mac pictures were drawn by the app's own views and shaders without a screen, so Liquid Glass highlights are missing. SingBing is an independent
 app, not affiliated with Apple. © 2027 Charles Bingaman. All rights reserved.
