@@ -27,7 +27,7 @@ enough for 16 inches and calm enough to leave on all evening.
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/singbing/page/map-dark.svg"><img src="img/singbing/page/map-light.svg" width="640" alt="SingBing in the middle. On the Mac: the music folder, the measuring helper and the graphics chip. Over the network: song info, Apple Music and my iPhone."></picture></p>
 
-*Solid lines stay on the Mac. Dotted lines cross the network, and each of them has its own switch.*
+*Solid lines stay on the Mac. Dotted lines cross the network.*
 
 The glockenspiel at the top is the bing in SingBing. Its bars are the bars of the app's song display: amber for what has played, one bright bar for now, blue for what is coming.
 You strike it, and nothing on it turns. The headings on this page work the same way, so you can see how much of the song is left.
@@ -145,7 +145,7 @@ The phone app's code isn't public yet. The Mac's side is.
 
 Somebody's music folder is years of work. So the first rule was that SingBing can't damage it, even with a bug.
 
-- **Reading only:** the app runs in Apple's sandbox, with [five permissions](https://github.com/charlesbingaman/SingBing/blob/e5cc15ec5ca60bdd065593dba75148700419635c/Config/SingBing.entitlements), and the one for the folder allows reading. I had a signed copy try to create, overwrite, rename and delete a file there. macOS refused all four.
+- **Reading only:** the app runs in Apple's sandbox, with [five permissions](https://github.com/charlesbingaman/SingBing/blob/e5cc15ec5ca60bdd065593dba75148700419635c/Config/SingBing.entitlements), and the one for the folder allows reading. As a test, a signed copy of the app tried to create, overwrite, rename and delete a file there. macOS refused all four.
 - **Its own shelf:** covers, corrections, play counts and playlists go into the app's own storage.
 - **Few questions, asked plainly:** missing covers and facts come from MusicBrainz, the Cover Art Archive, Wikipedia, LRCLIB and Apple. They receive names and the length of a song. Each has its own switch, and [one gate](https://github.com/charlesbingaman/SingBing/blob/e5cc15ec5ca60bdd065593dba75148700419635c/Sources/AppSecurity/NetworkGate.swift)
   refuses any address that isn't on the list.
@@ -208,4 +208,4 @@ I wrote the brief, chose the design from sets of prototypes, and set the rules. 
 
 ---
 Screenshots show the real app with a demo library. Its albums, artists, covers, lyrics and credits are invented. The Mac pictures were drawn by the app's own views and shaders without a screen, so Liquid Glass highlights are missing. SingBing is an independent
-app, not affiliated with Apple. © 2026 Charles Bingaman. All rights reserved.
+app, not affiliated with Apple. © 2027 Charles Bingaman. All rights reserved.
