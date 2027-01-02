@@ -4,7 +4,7 @@
 Swift 6 · SwiftUI · Metal · Accelerate · MPSGraph · MusicKit · SQLite
 
 ![SingBing playing Fast Car by Tracy Chapman over blue and amber halftone dots, above a glockenspiel with glowing glass bars](img/singbing/hero.jpg)
-*A real song, with the Halftone visualizer moving to it behind the page. The app took the blue from the amber cover. The glockenspiel is a 3D render.*
+*A real song, with the Halftone visualizer moving to it behind the page. The app paired the amber cover with blue. The glockenspiel is a 3D render.*
 
 SingBing plays the music I own, from a folder on my Mac. It composes a color scheme for each cover, moves it with the beat, sings along word by word, and can take a song apart
 into voice, drums, bass and the rest.
