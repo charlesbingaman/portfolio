@@ -81,7 +81,7 @@ I design and build software with AI in it, and I set the limits that decide what
 </tr>
 </table>
 
-<sub>The screens are the real apps, with demo data or my own photos. The objects under them are 3D renders. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</sub>
+<sub>The screens are the real apps, with demo data, real songs or my own photos. The objects under them are 3D renders. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</sub>
 
 The code of Clickstop and SingBing is public to read. The rest is private and available on request.
 
