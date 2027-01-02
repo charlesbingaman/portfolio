@@ -14,6 +14,16 @@ I design and build software with AI in it, and I set the limits that decide what
 </td>
 </tr>
 <tr>
+<td width="50%" valign="middle">
+<h3><a href="case-studies/singbing.md">SingBing</a></h3>
+<p><b>A Mac music player that plays in color.</b> It composes a color scheme for every cover, moves it with the beat, and can take a song apart into voice, drums, bass and the rest. My music folder is only read, never changed.</p>
+<p><a href="case-studies/singbing.md">Case study</a> · <a href="https://github.com/charlesbingaman/SingBing">Code</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="case-studies/singbing.md"><img src="img/covers/singbing.jpg" width="100%" alt="SingBing playing a song, above a glockenspiel with glowing glass bars"></a>
+</td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="case-studies/clickstop.md"><img src="img/covers/clickstop.jpg" width="100%" alt="Clickstop's shooting screen above a machined aluminum lens ring"></a>
 <h3><a href="case-studies/clickstop.md">Clickstop</a></h3>
@@ -73,7 +83,7 @@ I design and build software with AI in it, and I set the limits that decide what
 
 <sub>The screens are the real apps, with demo data or my own photos. The objects under them are 3D renders. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</sub>
 
-Clickstop's code is public to read. The rest is private and available on request.
+The code of Clickstop and SingBing is public to read. The rest is private and available on request.
 
 ---
 © 2026 Charles Bingaman. All rights reserved.
